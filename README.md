@@ -1,2 +1,0 @@
-# Miniverse-
-Miniverse Home Page

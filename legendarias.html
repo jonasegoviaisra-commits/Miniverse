@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legendarias - Miniverse</title>
+    <link rel="stylesheet" href="style.css"></head><body class="theme-legendarias">
+    <header>
+        <a href="index.html"><img src="1000009837.png" alt="Logo de Miniverse" class="logo"></a>
+    </header>
+    <div class="container">
+        <h1>Categoría: Legendarias</h1>
+        <p>Momentos y figuras que alcanzaron la inmortalidad. Haz clic en una para ver sus detalles.</p>
+        <div class="item-grid">
+            <div class="item-card" onclick="showDetails('messi2022')"><h5>Lionel Messi (Qatar 2022)</h5></div>
+            <div class="item-card" onclick="showDetails('jordanmvp')"><h5>Michael Jordan (Campeón NBA)</h5></div>
+            <div class="item-card" onclick="showDetails('jacksonthriller')"><h5>Michael Jackson (Thriller)</h5></div>
+            <div class="item-card" onclick="showDetails('mariosonic')"><h5>Mario & Sonic (Rivalidad)</h5></div>
+            <div class="item-card" onclick="showDetails('gibaolympic')"><h5>Giba (Oro Olímpico 2004)</h5></div>
+        </div>
+    </div>
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeDetails()">&times;</span>
+            <div class="modal-header">
+                <img id="modal-image" src="" alt="Imagen del personaje">
+                <div class="modal-header-info">
+                    <h2 id="modal-title"></h2>
+                    <div id="modal-info" class="info-block"></div>
+                </div>
+            </div>
+            <p id="modal-history"></p>
+        </div>
+    </div>
+    <script>
+        const data = {
+            // FICHA 1: Lionel Messi (Qatar 2022) - EXTENDIDA
+            messi2022: {
+                title: 'Lionel Messi',
+                image: 'messiqatar.png',
+                info: `<ul class="info-list">
+                    <li><strong>Momento:</strong> Final Copa Mundial de la FIFA 2022</li>
+                    <li><strong>Hito:</strong> Campeón del Mundo con Argentina y Balón de Oro del torneo.</li>
+                    <li><strong>Goles en el Torneo:</strong> 7 goles y 3 asistencias.</li>
+                    <li><strong>Dato Clave:</strong> Récord de más partidos jugados en la historia de los Mundiales (26).</li>
+                    <li><strong>Relevancia:</strong> Cierre de la carrera perfecta, cimentando su estatus como el **GOAT** del fútbol y cumpliendo el sueño de una nación.</li>
+                </ul>`,
+                history: `El clímax de una carrera legendaria. Después de cinco Copas del Mundo, Messi lideró a Argentina a la gloria en una de las finales más dramáticas de la historia. Esta figura conmemora el momento exacto en que levantó la copa, poniendo fin al debate y consolidando su lugar no solo como un deportista, sino como un ícono cultural global.`
+            },
+            // FICHA 2: Michael Jordan (Campeón NBA) - EXTENDIDA
+            jordanmvp: {
+                title: 'Michael Jordan',
+                image: 'jordanlegend.png',
+                info: `<ul class="info-list">
+                    <li><strong>Momento:</strong> Segundo 'Three-Peat' (1996-1998)</li>
+                    <li><strong>Equipo:</strong> Chicago Bulls</li>
+                    <li><strong>Hitos Principales:</strong> 6 Campeonatos NBA y 6 MVP de las Finales.</li>
+                    <li><strong>Premios:</strong> 5 MVP de Temporada, 10 Títulos de Anotación y 9 inclusiones en el Mejor Quinteto Defensivo.</li>
+                    <li><strong>Relevancia:</strong> La figura que llevó la NBA a la cultura pop global, marcando una era de **dominio inigualable** y definiendo la imagen de la superestrella deportiva moderna.</li>
+                </ul>`,
+                history: `La encarnación de la excelencia competitiva. Jordan no solo dominó el baloncesto, sino que, con su carisma y su dinastía en los Bulls, transformó el deporte en un fenómeno de mercadeo y moda. Esta figura representa la cúspide de su carrera, un período de tres años donde la palabra "derrota" no existía en su vocabulario.`
+            },
+            // FICHA 3: Michael Jackson (Thriller) - EXTENDIDA
+            jacksonthriller: {
+                title: 'Michael Jackson',
+                image: 'jacksonthriller.png',
+                info: `<ul class="info-list">
+                    <li><strong>Momento:</strong> Lanzamiento del álbum 'Thriller' (1982)</li>
+                    <li><strong>Hito:</strong> Álbum más vendido de la historia (más de 70 millones de copias estimadas).</li>
+                    <li><strong>Premios:</strong> Ganador de 8 Premios Grammy en una sola noche (récord en su momento).</li>
+                    <li><strong>Sencillos Clave:</strong> "Billie Jean", "Beat It" y "Thriller".</li>
+                    <li><strong>Relevancia:</strong> Revolucionó la producción de **videoclips**, convirtiéndolos en cortometrajes artísticos que cambiaron la industria musical y la cadena MTV para siempre.</li>
+                </ul>`,
+                history: `El Rey del Pop en la cima de su poder creativo. 'Thriller' fue más que un disco; fue una obra maestra transcultural que rompió barreras raciales en la música y la televisión. La figura celebra su apogeo, un momento donde su música, su baile y su estilo eran la fuerza cultural más grande del planeta.`
+            },
+            // FICHA 4: Mario y Sonic (Rivalidad histórica) - EXTENDIDA
+            mariosonic: {
+                title: 'Mario & Sonic',
+                image: 'mariosonic.png',
+                info: `<ul class="info-list">
+                    <li><strong>Momento:</strong> La "Guerra de Consolas" de los 90.</li>
+                    <li><strong>Compañías:</strong> Nintendo (Mario) vs. SEGA (Sonic).</li>
+                    <li><strong>Consolas Emblemáticas:</strong> Super Nintendo (SNES) vs. SEGA Genesis (Mega Drive).</li>
+                    <li><strong>Concepto:</strong> Precisión y Aventura (Mario) vs. Velocidad y Actitud (Sonic).</li>
+                    <li><strong>Relevancia:</strong> Su competencia feroz fue el motor de **innovación** que definió y expandió el mercado moderno de los videojuegos a nivel global.</li>
+                </ul>`,
+                history: `Estos dos personajes no solo eran héroes de plataforma, sino los generales de una guerra empresarial. Mario, el fontanero bonachón, y Sonic, el erizo rápido y rebelde, encarnaron la lucha por el dominio del mercado. Esta figura dual celebra esa rivalidad histórica, un momento donde cada lanzamiento era un evento que impulsaba los límites tecnológicos.`
+            },
+            // FICHA 5: Giba (Oro Olímpico 2004) - EXTENDIDA
+            gibaolympic: {
+                title: 'Giba',
+                image: 'giba.png', 
+                info: `<ul class="info-list">
+                    <li><strong>Momento:</strong> Medalla de Oro Olímpica (Atenas 2004).</li>
+                    <li><strong>Posición:</strong> Punta Receptor.</li>
+                    <li><strong>Hito:</strong> Lideró a Brasil a ganar el único Oro Olímpico de su triplete (2001-2007) de campeonatos mundiales.</li>
+                    <li><strong>Palmarés:</strong> 1 Oro Olímpico, 3 Campeonatos Mundiales y 8 Ligas Mundiales.</li>
+                    <li><strong>Relevancia:</strong> Fue el **rostro, la garra y el líder emocional** de la selección brasileña que dominó el voleibol mundial por más de una década.</li>
+                </ul>`,
+                history: `Giba es el símbolo de la hegemonía brasileña. Un jugador de una técnica exquisita, pero recordado principalmente por su pasión incontrolable y su liderazgo en la cancha. La figura conmemora el momento en que Brasil, bajo su mando, se coronó como el mejor equipo del mundo en Atenas 2004, iniciando una era de dominio absoluto.`
+            }
+        };
+
+        const modal = document.getElementById('detailsModal');
+        const modalContent = modal.querySelector('.modal-content');
+        const modalTitle = document.getElementById('modal-title');
+        const modalImage = document.getElementById('modal-image');
+        const modalInfo = document.getElementById('modal-info');
+        const modalHistory = document.getElementById('modal-history');
+
+        function showDetails(key) {
+            const item = data[key];
+            if (item) {
+                // Configuración de estilos para el modal Legendarias
+                modalTitle.textContent = item.title;
+                modalTitle.className = 'color-legendarias';
+                
+                const infoBlock = modalInfo.closest('.modal-header-info').querySelector('.info-block') || modalInfo;
+                infoBlock.className = 'info-block color-legendarias';
+                
+                modalImage.src = item.image;
+                modalImage.alt = item.title;
+                modalInfo.innerHTML = item.info;
+                modalHistory.textContent = item.history;
+                modal.style.display = 'block';
+                modalContent.classList.add('legendary-border'); 
+            }
+        }
+
+        function closeDetails() {
+            modal.style.display = 'none';
+            modalContent.classList.remove('legendary-border');
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeDetails();
+            }
+        }
+    </script></body></html>

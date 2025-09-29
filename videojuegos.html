@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videojuegos - Miniverse</title>
+    <link rel="stylesheet" href="style.css"></head><body class="theme-videojuegos">
+    <header>
+        <a href="index.html"><img src="1000009837.png" alt="Logo de Miniverse" class="logo"></a>
+    </header>
+    <div class="container">
+        <h1>Categoría: Videojuegos</h1>
+        <p>Personajes que definieron generaciones de gamers. Haz clic en uno para ver sus detalles.</p>
+        <div class="item-grid">
+            <div class="item-card" onclick="showDetails('mario')"><h5>Mario</h5></div>
+            <div class="item-card" onclick="showDetails('sonic')"><h5>Sonic</h5></div>
+            <div class="item-card" onclick="showDetails('link')"><h5>Link</h5></div>
+            <div class="item-card" onclick="showDetails('kirby')"><h5>Kirby</h5></div>
+            <div class="item-card" onclick="showDetails('sans')"><h5>Sans</h5></div>
+            <div class="item-card" onclick="showDetails('frisk')"><h5>Frisk</h5></div>
+            <div class="item-card" onclick="showDetails('spike')"><h5>Spike (Brawl Stars)</h5></div>
+            <div class="item-card" onclick="showDetails('larry')"><h5>Larry (Clash Royale)</h5></div>
+            <div class="item-card" onclick="showDetails('steve')"><h5>Steve</h5></div>
+            <div class="item-card" onclick="showDetails('bacon')"><h5>Bacon</h5></div>
+            <div class="item-card" onclick="showDetails('price')"><h5>Capitán Price</h5></div>
+            <div class="item-card" onclick="showDetails('ezio')"><h5>Ezio Auditore</h5></div>
+            <div class="item-card" onclick="showDetails('leon')"><h5>Leon Kennedy</h5></div>
+            <div class="item-card" onclick="showDetails('lara')"><h5>Lara Croft</h5></div>
+            <div class="item-card" onclick="showDetails('chief')"><h5>Master Chief</h5></div>
+            <div class="item-card" onclick="showDetails('cuphead')"><h5>Cuphead</h5></div>
+            <div class="item-card" onclick="showDetails('cloud')"><h5>Cloud Strife</h5></div>
+            <div class="item-card" onclick="showDetails('caballero')"><h5>El Caballero</h5></div>
+            <div class="item-card" onclick="showDetails('afton')"><h5>William Afton</h5></div>
+            <div class="item-card" onclick="showDetails('cj')"><h5>CJ (GTA: SA)</h5></div>
+        </div>
+    </div>
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeDetails()">&times;</span>
+            <div class="modal-header">
+                <img id="modal-image" src="" alt="Imagen del personaje">
+                <div class="modal-header-info">
+                    <h2 id="modal-title"></h2>
+                    <div id="modal-info" class="info-block"></div>
+                </div>
+            </div>
+            <p id="modal-history"></p>
+            <div class="modal-footer"></div>
+        </div>
+    </div>
+    <script>
+        const data = {
+            mario: { 
+                title: 'Mario', 
+                image: 'mario.png', 
+                info: `<ul class="info-list"><li><strong>Saga:</strong> Super Mario</li><li><strong>Rol:</strong> Héroe Fontanero</li><li><strong>Hito:</strong> **Ícono de Nintendo y el videojuego más vendido de la historia.**</li><li><strong>Creador:</strong> Shigeru Miyamoto</li><li><strong>Primera Aparición:</strong> Donkey Kong (1981)</li></ul>`, 
+                history: `El rostro amigable que popularizó los videojuegos de plataforma a nivel mundial. Mario, el fontanero del Reino Champiñón, es la estrella de más de 200 juegos. Su legado define la alegría y la innovación constante en el *gaming*.`, 
+                footer: "Colección Oficial Miniverse · VJ-001"
+            },
+            sonic: { 
+                title: 'Sonic', 
+                image: 'sonic.png', 
+                info: `<ul class="info-list"><li><strong>Saga:</strong> Sonic the Hedgehog</li><li><strong>Rol:</strong> Mascota de SEGA</li><li><strong>Hito:</strong> **Representante de la velocidad y rival icónico de Mario.**</li><li><strong>Poder:</strong> Velocidad supersónica.</li><li><strong>Primera Aparición:</strong> Sonic the Hedgehog (1991)</li></ul>`, 
+                history: `El erizo más rápido del mundo. Representante de la actitud y la velocidad, Sonic fue la clave del éxito de SEGA en los 90. Es un símbolo de la rebeldía y el espíritu arcade, luchando constantemente contra el Dr. Eggman.`, 
+                footer: "Colección Oficial Miniverse · VJ-003"
+            },
+            link: { 
+                title: 'Link', 
+                image: 'link.png', 
+                info: `<ul class="info-list"><li><strong>Saga:</strong> The Legend of Zelda</li><li><strong>Rol:</strong> Héroe de Hyrule</li><li><strong>Hito:</strong> **Definió el género de acción-aventura y la exploración en 3D.**</li><li><strong>Arma Clave:</strong> La Espada Maestra (Master Sword)</li><li><strong>Virtud:</strong> Portador de la Trifuerza del Valor.</li></ul>`, 
+                history: `El espíritu de un héroe reencarnado a través de eras. Link nos enseñó el valor de la exploración y la dedicación. Su silencio y coraje lo convierten en un lienzo para que el jugador se proyecte en la épica fantasía de Hyrule.`, 
+                footer: "Colección Oficial Miniverse · VJ-002"
+            },
+            kirby: { 
+                title: 'Kirby', 
+                image: 'kirby.png', 
+                info: `<ul class="info-list"><li><strong>Saga:</strong> Kirby</li><li><strong>Rol:</strong> Héroe de Dream Land</li><li><strong>Hito:</strong> **Capaz de absorber y copiar habilidades de sus enemigos (Copy Ability).**</li><li><strong>Creador:</strong> Masahiro Sakurai</li><li><strong>Cifra:</strong> Más de 35 juegos principales.</li></ul>`, 
+                history: `La adorable bola rosa que puede con todo. Kirby es conocido por su diseño engañosamente simple y su capacidad única de absorción, haciendo de cada aventura una experiencia nueva y fresca. Su inocencia esconde un poder devastador.`, 
+                footer: "Colección Oficial Miniverse · VJ-004"
+            },
+            sans: { 
+                title: 'Sans', 
+                image: 'sans.png', 
+                info: `<ul class="info-list"><li><strong>Juego:</strong> Undertale</li><li><strong>Rol:</strong> Juez Moral / Hermano mayor</li><li><strong>Hito:</strong> **Uno de los jefes más difíciles y con más personalidad del mundo indie.**</li><li><strong>Frase Clave:</strong> "You're gonna have a bad time."</li><li><strong>Poder:</strong> Ataques de Karma y atajos temporales.</li></ul>`, 
+                history: `Un esqueleto bromista y perezoso que actúa como el verdadero juez moral del jugador. Su apariencia relajada esconde un profundo conocimiento de las acciones del jugador y una lucha que se siente personal, marcando un punto alto en la narrativa indie.`, 
+                footer: "Colección Oficial Miniverse · VJ-008"
+            },
+            frisk: { 
+                title: 'Frisk', 
+                image: 'frisk.png', 
+                info: `<ul class="info-list"><li><strong>Juego:</strong> Undertale</li><li><strong>Rol:</strong> Protagonista silencioso</li><li><strong>Hito:</strong> **Sus elecciones (Luchar o Perdonar) deciden el destino de un mundo.**</li><li><strong>Dato Clave:</strong> Su rasgo dominante es la Determinación.</li><li><strong>Título:</strong> El Octavo Humano.</li></ul>`, 
+                history: `El octavo humano en caer al subsuelo. Frisk es el eje central de las rutas Pacifista y Genocida, demostrando que en el juego, la forma de interactuar con el mundo es más importante que la fuerza. Su silencio otorga peso a las decisiones del jugador.`, 
+                footer: "Colección Oficial Miniverse · VJ-009"
+            },
+            spike: { 
+                title: 'Spike', 
+                image: 'spike.png', 
+                info: `<ul class="info-list"><li><strong>Juego:</strong> Brawl Stars</li><li><strong>Clase:</strong> Legendario / Francotirador</li><li><strong>Ataque Principal:</strong> Pincho Cañón (Lanza espinas explosivas que se dividen).</li><li><strong>Hito:</strong> **El primer Brawler Legendario introducido en el juego.**</li></ul>`, 
+                history: `Un cactus andante, callado y letal. A pesar de su apariencia tierna, es uno de los Brawlers más impredecibles y poderosos del juego, conocido por la dispersión estratégica de sus ataques que dificultan escapar de su daño explosivo.`, 
+                footer: "Colección Oficial Miniverse · VJ-BS01"
+            },
+            larry: { 
+                title: 'Larry (Esqueletos)', 
+                image: 'larry.png', 
+                info: `<ul class="info-list"><li><strong>Juego:</strong> Clash Royale / Clash of Clans</li><li><strong>Tipo:</strong> Tropa de Esqueleto</li><li><strong>Costo:</strong> 1 de Elixir / 1 de Elixir Oscuro</li><li><strong>Hito:</strong> **La unidad de distracción más icónica y utilizada en la estrategia móvil.**</li><li><strong>Frase:</strong> "Hehehehe!"</li></ul>`, 
+                history: `El esqueleto más famoso, representando a todas las unidades de hueso que inundan la arena. Es la carta más utilizada en Clash Royale por su bajo costo de elixir y su capacidad para desviar tropas enemigas de alto valor, siendo esencial en el meta competitivo.`, 
+                footer: "Colección Oficial Miniverse · VJ-CR01"
+            },
+            steve: { 
+                title: 'Steve', 
+                image: 'steve.png', 
+                info: `<ul class="info-list"><li><strong>Juego:</strong> Minecraft</li><li><strong>Rol:</strong> Avatar del Jugador</li><li><strong>Hito:</strong> **Personaje principal en el videojuego más vendido de la historia.**</li><li><strong>Función:</strong> Constructor, minero, explorador.</li><li><strong>Apariencia:</strong> Diseño icónico basado en píxeles.</li></ul>`, 
+                history: `Steve es el avatar original en el universo de bloques de Minecraft. Su simplicidad lo convierte en un lienzo para la imaginación de millones, representando la libertad creativa, la supervivencia y la aventura pura en un mundo infinito.`, 
+                footer: "Colección Oficial Miniverse · VJ-005"
+            },
+            bacon: { 
+                title: 'Bacon', 
+                image: 'bacon.png', 
+                info: `<ul class="info-list"><li><strong>Plataforma:</strong> Roblox</li><li><strong>Rol:</strong> Avatar por Defecto (Nuevo Jugador)</li><li><strong>Hito:</strong> **Icono cultural de Roblox, símbolo de los 'noobs' y de la comunidad.**</li><li><strong>Origen:</strong> Pelo predeterminado "Texture" (apariencia de tocino).</li><li><strong>Vestimenta:</strong> Camiseta verde y jeans.</li></ul>`, 
+                history: `El "Bacon Hair" (Pelo Tocino) se convirtió en un símbolo involuntario de la comunidad de Roblox. Aunque es un avatar por defecto, su popularidad lo hizo un referente cultural, usado por jugadores experimentados y novatos por igual, representando la identidad de la plataforma.`, 
+                footer: "Colección Especial Miniverse · VJ-BACON"
+            },
+            price: { 
+                title: 'Capitán John Price', 
+                image: 'price.png', 
+                info: `<ul class="info-list"><li><strong>Saga:</strong> Call of Duty (Modern Warfare)</li><li><strong>Rango:</strong> Capitán</li><li><strong>Unidad:</strong> Task Force 141</li><li><strong>Hito:</strong> **Único personaje en aparecer en las dos líneas temporales de Modern Warfare.**</li><li><strong>Rasgo:</strong> Liderazgo y pragmatismo sin igual.</li></ul>`, 
+                history: `Una leyenda viva de las fuerzas especiales británicas. Price es conocido por su pragmatismo, su liderazgo inquebrantable y su icónico bigote, siendo el eje moral y táctico de la serie Modern Warfare desde 2007, y el mentor de generaciones de soldados.`, 
+                footer: "Colección Oficial Miniverse · VJ-COD01"
+            },
+            ezio: { 
+                title: 'Ezio Auditore da Firenze', 
+                image: 'ezio.png', 
+                info: `<ul class="info-list"><li><strong>Saga:</strong> Assassin's Creed (Trilogía)</li><li><strong>Rol:</strong> Maestro Asesino</li><li><strong>Período:</strong> Renacimiento (Siglo XV-XVI)</li><li><strong>Lema:</strong> **"Nada es verdad, todo está permitido."**</li><li><strong>Hito:</strong> El protagonista más querido y longevo de la franquicia.</li></ul>`, 
+                history: `El Maestro Asesino por excelencia del Renacimiento italiano. Su épica historia de venganza, sabiduría y redención abarca décadas y protagoniza tres juegos, convirtiéndolo en un ícono de la libertad y la lucha contra la opresión templaria.`, 
+                footer: "Colección Oficial Miniverse · VJ-AC01"
+            },
+            leon: { 
+                title: 'Leon S. Kennedy', 
+                image: 'leon.png', 
+                info: `<ul class="info-list"><li><strong>Saga:</strong> Resident Evil</li><li><strong>Rol:</strong> Agente del Gobierno Federal</li><li><strong>Hito:</strong> **Sobrevivió al brote de Raccoon City en su primer día de trabajo.**</li><li><strong>Dato Clave:</strong> Un ícono del *survival horror* y el agente más hábil.</li><li><strong>Primera Aparición:</strong> Resident Evil 2 (1998)</li></ul>`, 
+                history: `El policía novato que se convirtió en un agente federal especializado en amenazas biológicas. Leon es un ícono del *survival horror*, representando la lucha por la supervivencia y la determinación en medio de la peor pesadilla zombi en Raccoon City.`, 
+                footer: "Colección Oficial Miniverse · VJ-RE01"
+            },
+            lara: { 
+                title: 'Lara Croft', 
+                image: 'lara.png', 
+                info: `<ul class="info-list"><li><strong>Saga:</strong> Tomb Raider</li><li><strong>Rol:</strong> Arqueóloga y Aventurera</li><li><strong>Hito:</strong> **Una de las primeras y más grandes heroínas de acción de los videojuegos.**</li><li><strong>Armas Clave:</strong> Pistolas dobles (clásico).</li><li><strong>Nacionalidad:</strong> Británica.</li></ul>`, 
+                history: `La arqueóloga más famosa del mundo. Lara Croft es un ícono femenino de los videojuegos, trascendiendo generaciones como la cazadora de tumbas inteligente, atlética y sin miedo, siempre en busca de artefactos perdidos y verdades históricas.`, 
+                footer: "Colección Oficial Miniverse · VJ-TR01"
+            },
+            chief: { 
+                title: 'Master Chief (John-117)', 
+                image: 'chief.png', 
+                info: `<ul class="info-list"><li><strong>Saga:</strong> Halo</li><li><strong>Clasificación:</strong> Spartan-II</li><li><strong>Rol:</strong> Protector de la Humanidad</li><li><strong>Armadura:</strong> **Mjolnir, su casco es el rostro de Xbox y el género FPS.**</li><li><strong>Hito:</strong> Héroe de guerra y el último Spartan.</li></ul>`, 
+                history: `John-117, el supersoldado Spartan y protector de la humanidad contra el Covenant y el Flood. Su casco icónico y su armadura verde son el rostro de la ciencia ficción moderna y la cara visible de Xbox y el género FPS en consolas, conocido por su silencio y determinación.`, 
+                footer: "Colección Oficial Miniverse · VJ-HALO1"
+            },
+            cuphead: { 
+                title: 'Cuphead', 
+                image: 'cuphead.png', 
+                info: `<ul class="info-list"><li><strong>Juego:</strong> Cuphead</li><li><strong>Inspiración:</strong> **Animación de los años 30 (Estudio Fleischer).**</li><li><strong>Género:</strong> Run & Gun / Boss Rush</li><li><strong>Hito:</strong> Éxito crítico por su estilo artístico y su dificultad.</li><li><strong>Dato Clave:</strong> Vendió su alma al Diablo.</li></ul>`, 
+                history: `El héroe con cabeza de taza que se embarca en una misión para recuperar su alma y la de su hermano Mugman. Famoso por su estilo artístico dibujado a mano y su jugabilidad que, a pesar de la adorable estética, desafía a los jugadores por su alta dificultad.`, 
+                footer: "Colección Oficial Miniverse · VJ-CH01"
+            },
+            cloud: { 
+                title: 'Cloud Strife', 
+                image: 'cloud.png', 
+                info: `<ul class="info-list"><li><strong>Saga:</strong> Final Fantasy VII</li><li><strong>Rol:</strong> Mercenario / Ex-SOLDADO</li><li><strong>Arma icónica:</strong> **Espada Destructora (Buster Sword).**</li><li><strong>Hito:</strong> Definición del héroe moderno de RPG con un pasado complejo.</li><li><strong>Afiliación:</strong> AVALANCHE (Anti-Shinra).</li></ul>`, 
+                history: `El mercenario con una espada gigante y un pasado misterioso. Cloud es el arquetipo del antihéroe de JRPG, un personaje complejo e introspectivo cuya lucha contra la corporación Shinra marcó un punto de inflexión en la narrativa y la madurez de los videojuegos.`, 
+                footer: "Colección Oficial Miniverse · VJ-FF01"
+            },
+            caballero: { 
+                title: 'El Caballero', 
+                image: 'caballero.png', 
+                info: `<ul class="info-list"><li><strong>Juego:</strong> Hollow Knight</li><li><strong>Rol:</strong> Recipiente Silencioso</li><li><strong>Hogar:</strong> Reino de Hallownest</li><li><strong>Arma:</strong> Aguja (Nail)</li><li><strong>Hito:</strong> **Ícono de la nueva ola de Metroidvania/Soulslike indies.**</li><li><strong>Dato Clave:</strong> Es un ser de Vacío puro.</li></ul>`, 
+                history: `El "Recipiente Silencioso", un pequeño pero formidable héroe sin rostro ni voz. El Caballero exploró el reino caído de Hallownest, enfrentando el Vacío y salvando un mundo sumido en la plaga, convirtiéndose en un clásico indie instantáneo por su atmósfera y jugabilidad.`, 
+                footer: "Colección Oficial Miniverse · VJ-HK01"
+            },
+            afton: { 
+                title: 'William Afton', 
+                image: 'afton.png', 
+                info: `<ul class="info-list"><li><strong>Saga:</strong> Five Nights at Freddy's (FNAF)</li><li><strong>Rol:</strong> Antagonista Principal / Asesino Serial</li><li><strong>Apodo:</strong> **Hombre Morado (Purple Guy)**</li><li><strong>Hito:</strong> Co-fundador de Fazbear Entertainment y el origen de la tragedia.</li><li><strong>Forma Final:</strong> Springtrap.</li></ul>`, 
+                history: `El principal antagonista de la saga FNAF. William Afton fue el co-fundador y el asesino de los niños cuyas almas poseen a los animatrónicos. Su oscura historia y su inmortalidad forzada dentro del traje de Springtrap lo convierten en uno de los villanos más aterradores del género.`, 
+                footer: "Colección Oficial Miniverse · VJ-010"
+            },
+            cj: { 
+                title: 'Carl Johnson (CJ)', 
+                image: 'cj.png',
+                info: `<ul class="info-list">
+                    <li><strong>Juego:</strong> Grand Theft Auto: San Andreas (2004)</li>
+                    <li><strong>Rol:</strong> Protagonista</li>
+                    <li><strong>Afiliación:</strong> Líder de la pandilla Grove Street Families.</li>
+                    <li><strong>Hito:</strong> **Protagonista del GTA más vendido de la era 3D y más personalizable.**</li>
+                    <li><strong>Ciudad:</strong> Los Santos (San Andreas).</li>
+                </ul>`, 
+                history: `CJ regresó a Los Santos para honrar la memoria de su madre, involucrándose en un épico viaje de regreso a casa, traición, y ascenso al poder que definió el género de mundo abierto. Su historia permitió una profundidad de personalización del personaje inédita en su momento.`, 
+                footer: "Colección Oficial Miniverse · VJ-GTA01"
+            }
+        };
+
+        const modal = document.getElementById('detailsModal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalImage = document.getElementById('modal-image');
+        const modalInfo = document.getElementById('modal-info');
+        const modalHistory = document.getElementById('modal-history');
+        const modalFooter = document.querySelector('.modal-footer');
+
+        function showDetails(key) {
+            const item = data[key];
+            if (item) {
+                modalTitle.textContent = item.title;
+                modalTitle.className = 'color-videojuegos';
+                modalImage.src = item.image;
+                modalImage.alt = item.title;
+                modalInfo.innerHTML = item.info;
+                modalHistory.textContent = item.history;
+                modalFooter.textContent = item.footer;
+                modal.style.display = 'block';
+            }
+        }
+
+        function closeDetails() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeDetails();
+            }
+        }
+    </script></body></html>

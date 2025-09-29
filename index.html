@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miniverse: Colecciona lo que te apasiona</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>MINIVERSE</h1>
+            <p class="slogan">Colecciona lo que te apasiona.</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <section class="info-section section-panel">
+            <h2>QUIENES SOMOS MINIVERSE</h2>
+            <p>
+                Miniverse es la **celebración de lo que te apasiona**. Más que colecciones, 
+                somos un **espacio inclusivo** donde convergen los gustos de cada persona, 
+                sin límites de disciplina, época o género. Creemos que cada figura es una 
+                pieza de tu propio universo, diseñada con la máxima calidad para preservar 
+                el legado de tus ídolos y **reflejar tu pasión única**. ¡Colecciona lo que te apasiona!
+            </p>
+        </section>
+
+        <section class="category-section section-panel">
+            <h2>EXPLORA TU UNIVERSO</h2>
+            <p>Elige tu pasión y empieza a coleccionar.</p>
+            <div class="category-grid">
+                
+                <a href="voley.html" class="category-card category-link" data-theme="voley" id="card-voley">
+                    <h4>Vóley</h4>
+                    <p>Gigantes de la red y héroes olímpicos</p>
+                </a>
+                
+                <a href="deportes.html" class="category-card category-link" data-theme="deportes" id="card-deportes">
+                    <h4>Deportes</h4>
+                    <p>Las mayores leyendas de la NBA, F1, Tenis y Boxeo</p>
+                </a>
+                
+                <a href="futbol.html" class="category-card category-link" data-theme="futbol" id="card-futbol">
+                    <h4>Fútbol</h4>
+                    <p>Ídolos de clubes y selecciones</p>
+                </a>
+                
+                <a href="videojuegos.html" class="category-card category-link" data-theme="videojuegos" id="card-videojuegos">
+                    <h4>Videojuegos</h4>
+                    <p>Personajes icónicos que definieron generaciones</p>
+                </a>
+
+                <a href="cantantes.html" class="category-card category-link" data-theme="cantantes" id="card-cantantes">
+                    <h4>Cantantes</h4>
+                    <p>Voces que son patrimonio cultural</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="legendary-section section-panel">
+            <h2>LEYENDAS</h2>
+            <p>Hay figuras que no se coleccionan. Se custodian. Momentos que alcanzaron la inmortalidad.</p>
+            <div class="legendary-container">
+                <a href="legendarias.html" class="category-card category-link" data-theme="legendarias" id="card-legendarias">
+                    <h4>Legendarias</h4>
+                    <p>Ediciones únicas e irrepetibles</p>
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const links = document.querySelectorAll('.category-link');
+            links.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    event.preventDefault(); 
+                    const theme = link.getAttribute('data-theme');
+                    localStorage.setItem('selectedTheme', theme);
+                    window.location.href = link.href; 
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

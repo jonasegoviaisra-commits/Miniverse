@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="es"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantantes - Miniverse</title>
+    <link rel="stylesheet" href="style.css"></head><body class="theme-cantantes">
+    <header>
+        <a href="index.html"><img src="1000009837.png" alt="Logo de Miniverse" class="logo"></a>
+    </header>
+    <div class="container">
+        <h1>Categoría: Cantantes</h1>
+        <p>Voces que marcan el ritmo de una generación. Haz clic en un artista para ver sus detalles.</p>
+        <div class="item-grid">
+            <div class="item-card" onclick="showDetails('michaeljackson')"><h5>Michael Jackson</h5></div>
+            <div class="item-card" onclick="showDetails('eminem')"><h5>Eminem</h5></div>
+            <div class="item-card" onclick="showDetails('duki')"><h5>Duki</h5></div>
+            <div class="item-card" onclick="showDetails('nicki')"><h5>Nicki Nicole</h5></div>
+            <div class="item-card" onclick="showDetails('milo')"><h5>Milo J</h5></div>
+            <div class="item-card" onclick="showDetails('badbunny')"><h5>Bad Bunny</h5></div>
+            <div class="item-card" onclick="showDetails('bizarrap')"><h5>Bizarrap</h5></div>
+            <div class="item-card" onclick="showDetails('emilia')"><h5>Emilia Mernes</h5></div>
+            <div class="item-card" onclick="showDetails('tiago')"><h5>Tiago PZK</h5></div>
+            <div class="item-card" onclick="showDetails('airbag')"><h5>Airbag</h5></div>
+            <div class="item-card" onclick="showDetails('redimi2')"><h5>Redimi2</h5></div>
+            <div class="item-card" onclick="showDetails('billie')"><h5>Billie Eilish</h5></div>
+            <div class="item-card" onclick="showDetails('taylor')"><h5>Taylor Swift</h5></div>
+            <div class="item-card" onclick="showDetails('trueno')"><h5>Trueno</h5></div>
+            <div class="item-card" onclick="showDetails('daddy')"><h5>Daddy Yankee</h5></div>
+            <div class="item-card" onclick="showDetails('straykids')"><h5>Stray Kids</h5></div>
+        </div>
+    </div>
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeDetails()">&times;</span>
+            <div class="modal-header">
+                <img id="modal-image" src="" alt="Imagen del personaje">
+                <div class="modal-header-info">
+                    <h2 id="modal-title"></h2>
+                    <div id="modal-info" class="info-block"></div>
+                </div>
+            </div>
+            <p id="modal-history"></p>
+        </div>
+    </div>
+    <script>
+        const data = {
+            // Fichas de Michael Jackson y Eminem AÑADIDAS
+            michaeljackson: {
+                title: 'Michael Jackson',
+                image: 'michaeljackson.png',
+                info: `<strong>Nombre:</strong> Michael Joseph Jackson<br><strong>Nacionalidad:</strong> Estadounidense<br><strong>Género:</strong> Pop, R&B, Soul<br><strong>Álbum Clave:</strong> Thriller<br><strong>Logro:</strong> El artista más exitoso de todos los tiempos. Considerado el Rey del Pop.`,
+                history: `El indiscutible Rey del Pop. Su música, baile y videoclips revolucionaron la industria musical. Su álbum 'Thriller' sigue siendo el más vendido de todos los tiempos. Su impacto cultural es inigualable.`
+            },
+            eminem: {
+                title: 'Eminem',
+                image: 'eminem.png',
+                info: `<strong>Nombre:</strong> Marshall Bruce Mathers III<br><strong>Nacionalidad:</strong> Estadounidense<br><strong>Género:</strong> Hip-Hop, Rap<br><strong>Álbum Clave:</strong> The Marshall Mathers LP<br><strong>Logro:</strong> Primer artista de Hip-Hop en ganar un Premio Óscar. Conocido por su habilidad lírica.`,
+                history: `Una leyenda del Hip-Hop. Conocido por su habilidad lírica, complejas rimas y rápida entrega vocal. Rompió barreras logrando éxito crítico y comercial masivo, siendo uno de los raperos más influyentes de la historia.`
+            },
+            
+            // RESTO DE LA LISTA ORIGINAL MANTENIDA
+            duki: {
+                title: 'Duki',
+                image: 'duki.png',
+                info: `<strong>Nombre:</strong> Mauro E. Lombardo Quiroga<br><strong>Nacionalidad:</strong> Argentino<br><strong>Género:</strong> Trap, Rap<br><strong>Hit Clave:</strong> "She Don't Give a FO"<br><strong>Logro:</strong> Pionero del trap argentino, primer artista del género en llenar el estadio Santiago Bernabéu.`,
+                history: `Surgido de las batallas de freestyle de "El Quinto Escalón", Duki es considerado el máximo exponente y pionero del trap argentino. Su estilo único y su evolución constante lo han llevado a la cima de la escena urbana mundial.`
+            },
+            nicki: {
+                title: 'Nicki Nicole',
+                image: 'nicki.png',
+                info: `<strong>Nombre:</strong> Nicole Denise Cucco<br><strong>Nacionalidad:</strong> Argentina<br><strong>Género:</strong> Urbano, R&B, Pop<br><strong>Hit Clave:</strong> "Wapo Traketero"<br><strong>Logro:</strong> Primera artista argentina en actuar en "The Tonight Show Starring Jimmy Fallon".`,
+                history: `Con una voz distintiva que fusiona R&B, pop y trap, Nicki Nicole se convirtió en un fenómeno internacional. Su éxito "Wapo Traketero" la catapultó a la fama, y desde entonces no ha dejado de crecer.`
+            },
+            milo: {
+                title: 'Milo J',
+                image: 'milo.png',
+                info: `<strong>Nombre:</strong> Camilo Joaquín Villarruel<br><strong>Nacionalidad:</strong> Argentino<br><strong>Género:</strong> Rap, R&B<br><strong>Hit Clave:</strong> EP "511" / "Rara Vez"<br><strong>Logro:</strong> Colaboración en la BZRP Music Sessions #57, nominado a los Latin Grammys con menos de 18 años.`,
+                history: `Un joven prodigio que irrumpió en la escena con una madurez lírica y musical inusual. Milo J se destaca por su versatilidad, moviéndose con naturalidad entre el rap, el R&B y otros géneros, con letras introspectivas.`
+            },
+            badbunny: {
+                title: 'Bad Bunny',
+                image: 'badbunny.png',
+                info: `<strong>Nombre:</strong> Benito A. Martínez Ocasio<br><strong>Nacionalidad:</strong> Puertorriqueño<br><strong>Género:</strong> Trap Latino, Reggaetón<br><strong>Álbum Clave:</strong> "YHLQMDLG"<br><strong>Logro:</strong> Artista más escuchado del mundo en Spotify por 3 años consecutivos.`,
+                history: `Bad Bunny redefinió la música urbana y el trap latino, llevándolos a una audiencia global masiva. Es conocido por su estilo vocal distintivo, su moda excéntrica y por romper barreras de género en su música y su imagen.`
+            },
+            bizarrap: {
+                title: 'Bizarrap',
+                image: 'bizarrap.png',
+                info: `<strong>Nombre:</strong> Gonzalo Julián Conde<br><strong>Nacionalidad:</strong> Argentino<br><strong>Género:</strong> Productor (Urbano, Electrónica)<br><strong>Formato Clave:</strong> "BZRP Music Sessions"<br><strong>Logro:</strong> Múltiples récords Guinness por su sesión con Shakira.`,
+                history: `Desde su habitación en Ramos Mejía, Bizarrap se convirtió en el productor musical más influyente de la escena hispanohablante. Sus sesiones con artistas de todo el mundo acumulan miles de millones de reproducciones.`
+            },
+            emilia: {
+                title: 'Emilia Mernes',
+                image: 'emilia.png',
+                info: `<strong>Nombre:</strong> María Emilia Mernes Rueda<br><strong>Nacionalidad:</strong> Argentina<br><strong>Género:</strong> Pop Urbano<br><strong>Hit Clave:</strong> ".mp3 Tour"<br><strong>Logro:</strong> Consolidada como una de las reinas del pop argentino, ícono de la moda inspirada en los 2000.`,
+                history: `Tras su paso por la banda Rombai, Emilia lanzó su carrera solista y se consolidó como una de las reinas del pop urbano en Argentina. Su estética inspirada en los años 2000 y sus hits pegadizos la han hecho enormemente popular.`
+            },
+            tiago: {
+                title: 'Tiago PZK',
+                image: 'tiago.png',
+                info: `<strong>Nombre:</strong> Tiago Uriel Pacheco Lezcano<br><strong>Nacionalidad:</strong> Argentino<br><strong>Género:</strong> Urbano, R&B, Pop<br><strong>Hit Clave:</strong> "Sola"<br><strong>Logro:</strong> Conocido por su versatilidad para el canto y el rap, y su participación en el supergrupo "Los del Espacio".`,
+                history: `Tiago PZK (PZK por "Paz, Amor y Killos") es uno de los artistas más completos de su generación, capaz de crear baladas emotivas y temas de reggaetón explosivos. Su historia de superación personal resuena con muchos de sus fans.`
+            },
+            airbag: {
+                title: 'Airbag',
+                image: 'airbag.png',
+                info: `<strong>Miembros:</strong> Patricio, Guido y Gastón Sardelli<br><strong>Nacionalidad:</strong> Argentina<br><strong>Género:</strong> Hard Rock, Rock Alternativo<br><strong>Álbum Clave:</strong> "Libertad"<br><strong>Logro:</strong> Una de las bandas de rock más convocantes de Argentina, aclamados por su virtuosismo en vivo.`,
+                history: `La banda de los hermanos Sardelli ha mantenido viva la llama del hard rock en Argentina. Con un sonido que fusiona rock clásico con toques modernos, Airbag es aclamada por su virtuosismo instrumental y su energía en el escenario.`
+            },
+            redimi2: {
+                title: 'Redimi2',
+                image: 'redimi2.png',
+                info: `<strong>Nombre:</strong> Willy González Cruz<br><strong>Nacionalidad:</strong> Dominicano<br><strong>Género:</strong> Rap Cristiano<br><strong>Álbum Clave:</strong> "Operación Mundial"<br><strong>Logro:</strong> Uno de los pioneros y mayores exponentes del rap cristiano en español, con más de 20 años de carrera.`,
+                history: `Con una carrera de más de dos décadas, Redimi2 ha utilizado el rap como una herramienta para transmitir su mensaje de fe. Es respetado en la escena por su habilidad lírica y por mantenerse fiel a sus convicciones.`
+            },
+            billie: {
+                title: 'Billie Eilish',
+                image: 'billie.png',
+                info: `<strong>Nombre:</strong> Billie Eilish O'Connell<br><strong>Nacionalidad:</strong> Estadounidense<br><strong>Género:</strong> Alt-Pop, Electropop<br><strong>Álbum Clave:</strong> "When We All Fall Asleep, Where Do We Go?"<br><strong>Logro:</strong> Ganadora de 2 premios Óscar y múltiples Grammys, incluyendo las 4 categorías principales en un año.`,
+                history: `Billie Eilish, junto a su hermano Finneas, redefinió el sonido del pop moderno con susurros, bajos profundos y letras oscuras e introspectivas. Se convirtió en un ícono global para la Generación Z.`
+            },
+            taylor: {
+                title: 'Taylor Swift',
+                image: 'taylor.png',
+                info: `<strong>Nombre:</strong> Taylor Alison Swift<br><strong>Nacionalidad:</strong> Estadounidense<br><strong>Género:</strong> Pop, Country, Folk<br><strong>Álbum Clave:</strong> "1989"<br><strong>Logro:</strong> Su gira "The Eras Tour" es la de mayor recaudación de la historia. Artista con más premios Grammy al "Álbum del Año" (4).`,
+                history: `Una de las cantautoras más influyentes de la historia. Taylor Swift ha evolucionado del country al pop y al folk, destacando siempre por su increíble habilidad para contar historias en sus letras, conectando con millones de fans (swifties).`
+            },
+            trueno: {
+                title: 'Trueno',
+                image: 'trueno.png',
+                info: `<strong>Nombre:</strong> Mateo Palacios Corazzina<br><strong>Nacionalidad:</strong> Argentino<br><strong>Género:</strong> Rap, Hip-Hop<br><strong>Hit Clave:</strong> "Mamichula"<br><strong>Logro:</strong> Campeón de FMS y Red Bull Batalla. Ganador del Gardel de Oro, máximo premio de la música argentina.`,
+                history: `Hijo del rapero Peligro, Trueno creció en la cultura del hip-hop. Pasó de ser un campeón de freestyle a un músico aclamado, fusionando rap con tango y otros sonidos argentinos, destacando por su flow y su compromiso social.`
+            },
+            daddy: {
+                title: 'Daddy Yankee',
+                image: 'daddy.png',
+                info: `<strong>Nombre:</strong> Ramón Luis Ayala Rodríguez<br><strong>Nacionalidad:</strong> Puertorriqueño<br><strong>Género:</strong> Reggaetón<br><strong>Álbum Clave:</strong> "Barrio Fino"<br><strong>Logro:</strong> Considerado el "Rey del Reggaetón" por popularizar el género a nivel mundial con "Gasolina".`,
+                history: `Daddy Yankee fue fundamental para establecer el reggaetón como un género musical global. A lo largo de una carrera de tres décadas, ha lanzado innumerables éxitos, convirtiéndose en una leyenda de la música latina.`
+            },
+            straykids: {
+                title: 'Stray Kids',
+                image: 'straykids.png',
+                info: `<strong>Miembros:</strong> 8<br><strong>Nacionalidad:</strong> Surcoreanos / Australianos<br><strong>Género:</strong> K-Pop, Hip-Hop<br><strong>Hit Clave:</strong> "God's Menu"<br><strong>Logro:</strong> Grupo líder de la 4ta generación del K-Pop, conocidos por su música autoproducida por la sub-unidad 3RACHA.`,
+                history: `Formados a través de un reality show, Stray Kids se diferencia por su alto nivel de involucramiento en la producción de su música. Su sonido potente y sus letras sobre los problemas de la juventud los han hecho globalmente famosos.`
+            }
+        };
+
+        const modal = document.getElementById('detailsModal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalImage = document.getElementById('modal-image');
+        const modalInfo = document.getElementById('modal-info');
+        const modalHistory = document.getElementById('modal-history');
+
+        function showDetails(key) {
+            const item = data[key];
+            if (item) {
+                modalTitle.textContent = item.title;
+                modalTitle.className = 'color-cantantes';
+                modalImage.src = item.image;
+                modalImage.alt = item.title;
+                modalInfo.innerHTML = item.info;
+                modalHistory.textContent = item.history;
+                modal.style.display = 'block';
+            }
+        }
+
+        function closeDetails() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeDetails();
+            }
+        }
+    </script></body></html>

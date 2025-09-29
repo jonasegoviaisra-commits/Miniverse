@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fútbol - Miniverse</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+</head>
+<body class="theme-futbol">
+
+<header>
+    <a href="index.html"><img src="1000009837.png" alt="Logo de Miniverse" class="logo"></a>
+</header>
+
+<div class="container">
+    <div class="section-panel">
+        <h1>Categoría: Fútbol</h1>
+        <p>Ídolos que marcaron épocas en los mejores clubes del mundo.</p>
+        <div class="item-grid">
+            <div class="item-card" onclick="showDetails('messi')"><h5>Messi (Barcelona)</h5></div>
+            <div class="item-card" onclick="showDetails('cr7')"><h5>Cristiano Ronaldo (R. Madrid)</h5></div>
+            <div class="item-card" onclick="showDetails('griezmann')"><h5>Griezmann (Atl. Madrid)</h5></div>
+            <div class="item-card" onclick="showDetails('rooney')"><h5>Rooney (Man. United)</h5></div>
+            <div class="item-card" onclick="showDetails('lampard')"><h5>Lampard (Chelsea)</h5></div>
+            <div class="item-card" onclick="showDetails('gerrard')"><h5>Gerrard (Liverpool)</h5></div>
+            <div class="item-card" onclick="showDetails('kane')"><h5>Kane (Tottenham)</h5></div>
+            <div class="item-card" onclick="showDetails('son')"><h5>Son (Tottenham)</h5></div>
+            <div class="item-card" onclick="showDetails('aguero_city')"><h5>Kun Agüero (Man. City)</h5></div>
+            <div class="item-card" onclick="showDetails('henry')"><h5>Henry (Arsenal)</h5></div>
+            <div class="item-card" onclick="showDetails('maldini')"><h5>Maldini (Milan)</h5></div>
+            <div class="item-card" onclick="showDetails('zanetti')"><h5>Zanetti (Inter)</h5></div>
+            <div class="item-card" onclick="showDetails('delpiero')"><h5>Del Piero (Juventus)</h5></div>
+            <div class="item-card" onclick="showDetails('maradona_napoli')"><h5>Maradona (Napoli)</h5></div>
+            <div class="item-card" onclick="showDetails('muller')"><h5>Müller (Bayern)</h5></div>
+            <div class="item-card" onclick="showDetails('reus')"><h5>Reus (Dortmund)</h5></div>
+            <div class="item-card" onclick="showDetails('mbappe')"><h5>Mbappé (PSG)</h5></div>
+            
+            <div class="item-card" onclick="showDetails('riquelme')"><h5>Riquelme (Boca)</h5></div>
+            <div class="item-card" onclick="showDetails('palermo')"><h5>Palermo (Boca)</h5></div>
+            <div class="item-card" onclick="showDetails('gallardo')"><h5>Gallardo (River)</h5></div>
+            <div class="item-card" onclick="showDetails('labruna')"><h5>Labruna (River)</h5></div>
+            <div class="item-card" onclick="showDetails('milito')"><h5>Milito (Racing)</h5></div>
+            <div class="item-card" onclick="showDetails('aguero_inde')"><h5>Kun Agüero (Independiente)</h5></div>
+            <div class="item-card" onclick="showDetails('ortigoza')"><h5>Ortigoza (San Lorenzo)</h5></div>
+            <div class="item-card" onclick="showDetails('maxi_rodriguez')"><h5>Maxi Rodríguez (Newell's)</h5></div>
+            <div class="item-card" onclick="showDetails('di_maria_central')"><h5>Di María (Rosario Central)</h5></div>
+            </div>
+    </div>
+</div>
+
+<div id="detailsModal" class="modal">
+    <div class="modal-content">
+        <span class="close-button" onclick="closeDetails()">&times;</span>
+        <div class="modal-header">
+            <img id="modal-image" src="" alt="Imagen del jugador">
+            <div class="modal-header-info">
+                <h2 id="modal-title"></h2>
+                <div class="info-block">
+                    <h4>FICHA TÉCNICA</h4>
+                    <p id="modal-info"></p>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <h3>LEGADO</h3>
+            <p id="modal-history"></p>
+        </div>
+        <div class="modal-footer color-futbol"></div>
+    </div>
+</div>
+
+<script>
+    // DETALLE DE JUGADORES (DATA)
+    const data = {
+        messi: { title:'Lionel Messi (Barcelona)', image:'messi.png', info:`<ul class="info-list"><li><strong>Club:</strong> FC Barcelona</li><li><strong>Años en club:</strong> 2004-2021</li><li><strong>Partidos:</strong> 778</li><li><strong>Goles:</strong> 672</li><li><strong>Hito:</strong> Máximo goleador histórico del club y La Liga.</li><li><strong>Palmarés Destacado:</strong> 10 Ligas, 4 Champions League, 7 Balones de Oro.</li><li><strong>Dato Clave:</strong> Jugador con más títulos en la historia del club.</li></ul>`, history:`La leyenda que reescribió la historia. El tiempo de Messi en el Camp Nou no solo estuvo lleno de goles y títulos, sino que redefinió el concepto de dominio individual en el deporte.`, footer:"Colección Oficial Miniverse · FUTB-001"},
+        cr7: { title:'Cristiano Ronaldo (Real Madrid)', image:'cr7.png', info:`<ul class="info-list"><li><strong>Club:</strong> Real Madrid C.F.</li><li><strong>Años en club:</strong> 2009-2018</li><li><strong>Partidos:</strong> 438</li><li><strong>Goles:</strong> 450</li><li><strong>Hito:</strong> Máximo goleador histórico del club.</li><li><strong>Palmarés Destacado:</strong> 4 Champions League, 2 Ligas, 4 Balones de Oro (con el club).</li><li><strong>Dato Clave:</strong> Es el jugador con más goles en la historia de la Champions.</li></ul>`, history:`La máquina de hacer goles en el Santiago Bernabéu. Su rivalidad con Messi llevó el fútbol a una nueva dimensión, y su liderazgo fue clave en la obtención de 4 Champions en 5 años.`, footer:"Colección Oficial Miniverse · FUTB-002"},
+        griezmann: { title:'Antoine Griezzman (Atlético Madrid)', image:'griezmann.png', info:`<ul class="info-list"><li><strong>Club:</strong> Atlético de Madrid</li><li><strong>Años en club:</strong> 2014-2019, 2021-Presente</li><li><strong>Partidos:</strong> 397</li><li><strong>Goles:</strong> 180</li><li><strong>Hito:</strong> Máximo goleador histórico del club.</li><li><strong>Palmarés Destacado:</strong> 1 Europa League, 1 Supercopa de Europa, 1 Mundial.</li><li><strong>Dato Clave:</strong> El "Principito" es un referente de la era del "Cholo" Simeone.</li></ul>`, history:`La figura clave del renacimiento del Atlético. Su sacrificio, visión de juego y capacidad goleadora lo han convertido en el máximo artillero en la historia del club.`, footer:"Colección Oficial Miniverse · FUTB-003"},
+        rooney: { title:'Wayne Rooney (Man. United)', image:'rooney.png', info:`<ul class="info-list"><li><strong>Club:</strong> Manchester United</li><li><strong>Años en club:</strong> 2004-2017</li><li><strong>Partidos:</strong> 559</li><li><strong>Goles:</strong> 253</li><li><strong>Hito:</strong> Máximo goleador histórico del club.</li><li><strong>Palmarés Destacado:</strong> 5 Premier League, 1 Champions League, 1 Europa League.</li><li><strong>Dato Clave:</strong> Ganó todos los títulos posibles a nivel de club.</li></ul>`, history:`"Wazza" fue el motor y el corazón del Manchester United de Alex Ferguson. Un jugador potente, con técnica y un espíritu de lucha que lo hizo un favorito de la afición.`, footer:"Colección Oficial Miniverse · FUTB-004"},
+        lampard: { title:'Frank Lampard (Chelsea)', image:'lampard.png', info:`<ul class="info-list"><li><strong>Club:</strong> Chelsea FC</li><li><strong>Años en club:</strong> 2001-2014</li><li><strong>Partidos:</strong> 648</li><li><strong>Goles:</strong> 211</li><li><strong>Hito:</strong> Máximo goleador histórico del club y centrocampista con más goles en la Premier.</li><li><strong>Palmarés Destacado:</strong> 3 Premier League, 1 Champions League, 1 Europa League.</li><li><strong>Dato Clave:</strong> Líder indiscutido de la "Generación Dorada" del club.</li></ul>`, history:`"Super Frank" personifica la clase y el gol en el mediocampo. Su llegada al área rival y su potencia de tiro lo convirtieron en un mito de Stamford Bridge.`, footer:"Colección Oficial Miniverse · FUTB-005"},
+        gerrard: { title:'Steven Gerard (Liverpool)', image:'gerrard.png', info:`<ul class="info-list"><li><strong>Club:</strong> Liverpool FC</li><li><strong>Años en club:</strong> 1998-2015</li><li><strong>Partidos:</strong> 710</li><li><strong>Goles:</strong> 186</li><li><strong>Hito:</strong> Capitán legendario y líder en la épica final de la Champions en 2005 (Estambul).</li><li><strong>Palmarés Destacado:</strong> 1 Champions League, 2 FA Cup, 3 Copas de la Liga.</li><li><strong>Dato Clave:</strong> Uno de los pocos en marcar en una final de FA Cup, Copa de la Liga, UEFA Cup y Champions.</li></ul>`, history:`El corazón del Liverpool. Gerrard dedicó toda su carrera al club, siendo un centrocampista todoterreno cuya pasión por la camiseta es inigualable.`, footer:"Colección Oficial Miniverse · FUTB-006"},
+        kane: { title:'Harry Kane (Tottenham)', image:'kane.png', info:`<ul class="info-list"><li><strong>Club:</strong> Tottenham Hotspur</li><li><strong>Años en club:</strong> 2009-2023</li><li><strong>Partidos:</strong> 435</li><li><strong>Goles:</strong> 280</li><li><strong>Hito:</strong> Máximo goleador histórico del club.</li><li><strong>Palmarés Destacado:</strong> 3 Botas de Oro de la Premier League.</li><li><strong>Dato Clave:</strong> A pesar de no ganar títulos, su impacto goleador es legendario.</li></ul>`, history:`El goleador de la nueva generación en el norte de Londres. "Hurrikane" rompió todos los récords goleadores de los Spurs con una consistencia admirable.`, footer:"Colección Oficial Miniverse · FUTB-007"},
+        son: { title:'Son Heung-min (Tottenham)', image:'son.png', info:`<ul class="info-list"><li><strong>Club:</strong> Tottenham Hotspur</li><li><strong>Años en club:</strong> 2015-Presente</li><li><strong>Partidos:</strong> 408</li><li><strong>Goles:</strong> 163</li><li><strong>Hito:</strong> Primer asiático en ganar la Bota de Oro de la Premier League.</li><li><strong>Palmarés Destacado:</strong> 1 Medalla de Oro en los Juegos Asiáticos.</li><li><strong>Dato Clave:</strong> Icono cultural y deportivo en Asia y una dupla letal con Kane.</li></ul>`, history:`La sonrisa de los Spurs y un ejemplo de velocidad y definición. El coreano es un jugador fundamental que llevó su impacto más allá del fútbol, al ser un ídolo mundial.`, footer:"Colección Oficial Miniverse · FUTB-008"},
+        aguero_city: { title:'Kun Agüero (Manchester City)', image:'aguero_city.png', info:`<ul class="info-list"><li><strong>Club:</strong> Manchester City</li><li><strong>Años en club:</strong> 2011-2021</li><li><strong>Partidos:</strong> 390</li><li><strong>Goles:</strong> 260</li><li><strong>Hito:</strong> Máximo goleador histórico del club.</li><li><strong>Palmarés Destacado:</strong> 5 Premier League, 1 FA Cup, 6 Copas de la Liga.</li><li><strong>Dato Clave:</strong> Su gol en el último minuto del 2012 le dio la primera Premier al City en 44 años.</li></ul>`, history:`El hombre que lo cambió todo para el Manchester City. Su gol histórico no solo significó un título, sino que catapultó al club a la élite mundial.`, footer:"Colección Oficial Miniverse · FUTB-009"},
+        henry: { title:'Thierry Henry (Arsenal)', image:'henry.png', info:`<ul class="info-list"><li><strong>Club:</strong> Arsenal FC</li><li><strong>Años en club:</strong> 1999-2007, 2012</li><li><strong>Partidos:</strong> 377</li><li><strong>Goles:</strong> 228</li><li><strong>Hito:</strong> Máximo goleador histórico del club.</li><li><strong>Palmarés Destacado:</strong> 2 Premier League (incluyendo "Los Invencibles"), 2 FA Cup, 1 Mundial.</li><li><strong>Dato Clave:</strong> Elegido el mejor jugador de la Premier League en dos ocasiones.</li></ul>`, history:`"Titi" fue la elegancia y la velocidad en su máxima expresión. Líder de "Los Invencibles", su impacto transformó al Arsenal en uno de los equipos más temidos de Europa.`, footer:"Colección Oficial Miniverse · FUTB-010"},
+        maldini: { title:'Paolo Maldini (Milan)', image:'maldini.png', info:`<ul class="info-list"><li><strong>Club:</strong> AC Milan</li><li><strong>Años en club:</strong> 1984-2009</li><li><strong>Partidos:</strong> 902</li><li><strong>Goles:</strong> 33</li><li><strong>Hito:</strong> Capitán legendario, jugó 25 temporadas con el mismo club.</li><li><strong>Palmarés Destacado:</strong> 7 Scudetti, 5 Champions League.</li><li><strong>Dato Clave:</strong> Considerado uno de los mejores defensores de la historia del fútbol.</li></ul>`, history:`Un símbolo de lealtad y excelencia. Su carrera es un monumento a la defensa italiana, liderando al Milan a la cima de Europa a lo largo de tres décadas.`, footer:"Colección Oficial Miniverse · FUTB-011"},
+        zanetti: { title:'Javier Zanetti (Inter)', image:'zanetti.png', info:`<ul class="info-list"><li><strong>Club:</strong> Inter de Milán</li><li><strong>Años en club:</strong> 1995-2014</li><li><strong>Partidos:</strong> 858</li><li><strong>Goles:</strong> 21</li><li><strong>Hito:</strong> Jugador con más partidos en la historia del club.</li><li><strong>Palmarés Destacado:</strong> 5 Scudetti, 1 Champions League, 1 Copa UEFA.</li><li><strong>Dato Clave:</strong> Su versatilidad le permitió jugar en todas las posiciones del mediocampo y la defensa.</li></ul>`, history:`"Pupi" fue la encarnación del profesionalismo. Un capitán que guió al Inter a su histórica triple corona en 2010, dejando un legado de garra, respeto y longevidad.`, footer:"Colección Oficial Miniverse · FUTB-012"},
+        delpiero: { title:'Alessandro De Piero (Juventus)', image:'delpiero.png', info:`<ul class="info-list"><li><strong>Club:</strong> Juventus F.C.</li><li><strong>Años en club:</strong> 1993-2012</li><li><strong>Partidos:</strong> 705</li><li><strong>Goles:</strong> 290</li><li><strong>Hito:</strong> Máximo goleador y jugador con más partidos en la historia del club.</li><li><strong>Palmarés Destacado:</strong> 6 Scudetti, 1 Champions League, 1 Mundial.</li><li><strong>Dato Clave:</strong> Permaneció con el club incluso tras el descenso por el escándalo de Calciopoli.</li></ul>`, history:`"Pinturicchio" fue la bandera de la "Vecchia Signora". Su calidad técnica, su gol en los momentos clave y su lealtad inquebrantable lo hicieron inmortal.`, footer:"Colección Oficial Miniverse · FUTB-013"},
+        maradona_napoli: { title:'Diego Maradona (Napoli)', image:'maradona.png', info:`<ul class="info-list"><li><strong>Club:</strong> Napoli S.S.C.</li><li><strong>Años en club:</strong> 1984-1991</li><li><strong>Partidos:</strong> 259</li><li><strong>Goles:</strong> 115</li><li><strong>Hito:</strong> Lideró al club a ganar sus únicos dos títulos de Serie A y la Copa UEFA.</li><li><strong>Palmarés Destacado:</strong> 2 Serie A, 1 Copa UEFA, 1 Copa de Italia, 1 Mundial (con Argentina).</li><li><strong>Dato Clave:</strong> Ídolo máximo y símbolo de la ciudad de Nápoles.</li></ul>`, history:`El genio del fútbol que transformó la ciudad. Su etapa en Napoli es la epopeya del deporte, llevando a un equipo modesto a la cima del fútbol italiano.`, footer:"Colección Oficial Miniverse · FUTB-014"},
+        muller: { title:'Thomas Muller (Bayern)', image:'muller.png', info:`<ul class="info-list"><li><strong>Club:</strong> Bayern Múnich</li><li><strong>Años en club:</strong> 2008-Presente</li><li><strong>Partidos:</strong> 750+</li><li><strong>Goles:</strong> 230+</li><li><strong>Hito:</strong> Jugador con más títulos en la historia del fútbol alemán (30+).</li><li><strong>Palmarés Destacado:</strong> 12 Bundesliga, 2 Champions League, 1 Mundial.</li><li><strong>Dato Clave:</strong> Creador del concepto de "Raumdeuter" (intérprete de espacios).</li></ul>`, history:`Un jugador único e inclasificable. Su inteligencia táctica, su humor y su capacidad para aparecer donde nadie espera lo convirtieron en un pilar del éxito del Bayern.`, footer:"Colección Oficial Miniverse · FUTB-015"},
+        reus: { title:'Marco Reus (Dortmund)', image:'reus.png', info:`<ul class="info-list"><li><strong>Club:</strong> Borussia Dortmund</li><li><strong>Años en club:</strong> 2012-2024</li><li><strong>Partidos:</strong> 429</li><li><strong>Goles:</strong> 170</li><li><strong>Hito:</strong> Máximo goleador del club en la Champions League y capitán durante años.</li><li><strong>Palmarés Destacado:</strong> 2 Copas de Alemania, 3 Supercopas de Alemania.</li><li><strong>Dato Clave:</strong> Un mediapunta que priorizó el amor por su club sobre ofertas de gigantes europeos.</li></ul>`, history:`El ídolo y corazón del "Muro Amarillo". Reus representó la pasión y la lealtad en un club que históricamente formó grandes talentos.`, footer:"Colección Oficial Miniverse · FUTB-016"},
+        mbappe: { title:'Kylian Mbappé (PSG)', image:'mbappe.png', info:`<ul class="info-list"><li><strong>Club:</strong> Paris Saint-Germain</li><li><strong>Años en club:</strong> 2017-2024</li><li><strong>Partidos:</strong> 308</li><li><strong>Goles:</strong> 256</li><li><strong>Hito:</strong> Máximo goleador histórico del club</li><li><strong>Palmarés Destacado:</strong> 6 Ligue 1, 1 Mundial</li><li><strong>Dato Clave:</strong> Fichaje adolescente más caro de la historia.</li></ul>`, history:`La velocidad hecha futbolista. En París, Mbappé se consolidó como una superestrella mundial, rompiendo récords y convirtiéndose en el máximo artillero del club.`, footer:"Colección Oficial Miniverse · FUTB-016"},
+        
+        // INICIO JUGADORES ARGENTINOS AÑADIDOS
+        riquelme: { 
+            title:'Juan Román Riquelme (Boca)', 
+            image:'riquelme.png', 
+            info:`<ul class="info-list"><li><strong>Club:</strong> Boca Juniors</li><li><strong>Posición:</strong> Mediocampista (Enganche)</li><li><strong>Hito:</strong> Máximo ídolo y ganador de 3 Copas Libertadores como jugador.</li><li><strong>Palmarés Destacado:</strong> 5 Ligas Argentinas, 3 Libertadores, 1 Intercontinental.</li><li><strong>Dato Clave:</strong> Considerado uno de los últimos "10" clásicos del fútbol mundial.</li></ul>`, 
+            history:`El dueño de la pelota y el creador de juego por excelencia en la historia de Boca. Su visión y pausa marcaron una época de gloria internacional para el club.`, 
+            footer:"Colección Oficial Miniverse · FUTB-A17"
+        },
+        palermo: { 
+            title:'Martín Palermo (Boca)', 
+            image:'palermo.png', 
+            info:`<ul class="info-list"><li><strong>Club:</strong> Boca Juniors</li><li><strong>Posición:</strong> Delantero Centro</li><li><strong>Hito:</strong> Máximo goleador histórico de Boca Juniors con 236 goles.</li><li><strong>Palmarés Destacado:</strong> 6 Ligas Argentinas, 2 Copas Libertadores, 1 Intercontinental.</li><li><strong>Dato Clave:</strong> Protagonista de goles históricos e icónicos.</li></ul>`, 
+            history:`El "Titán" se convirtió en un símbolo de garra y oportunismo. Su impresionante registro goleador y su capacidad para aparecer en momentos clave lo hicieron leyenda.`, 
+            footer:"Colección Oficial Miniverse · FUTB-A18"
+        },
+        gallardo: { 
+            title:'Marcelo Gallardo (River)', 
+            image:'gallardo.png', 
+            info:`<ul class="info-list"><li><strong>Club:</strong> River Plate</li><li><strong>Rol:</strong> Jugador y Entrenador</li><li><strong>Hito:</strong> Ganador de la Copa Libertadores como jugador y DT. Es el DT más ganador de la historia del club.</li><li><strong>Palmarés Jugador Destacado:</strong> 6 Ligas Argentinas, 1 Copa Libertadores.</li><li><strong>Dato Clave:</strong> Lideró la era más exitosa del club como técnico.</li></ul>`, 
+            history:`Desde mediocampista talentoso hasta el estratega más laureado. "El Muñeco" forjó un legado imborrable en River, caracterizado por el dominio en los superclásicos y la gloria continental.`, 
+            footer:"Colección Oficial Miniverse · FUTB-A19"
+        },
+        labruna: { 
+            title:'Ángel Labruna (River)', 
+            image:'labruna.png', 
+            info:`<ul class="info-list"><li><strong>Club:</strong> River Plate</li><li><strong>Posición:</strong> Delantero</li><li><strong>Hito:</strong> Máximo goleador histórico de River Plate y del Superclásico (16 goles).</li><li><strong>Palmarés Destacado:</strong> 9 Ligas Argentinas.</li><li><strong>Dato Clave:</strong> Miembro de "La Máquina", una de las mejores delanteras de la historia.</li></ul>`, 
+            history:`Una de las figuras más icónicas del fútbol argentino. Su devoción por River y su récord goleador lo sitúan en la cima de la historia del club.`, 
+            footer:"Colección Oficial Miniverse · FUTB-A20"
+        },
+        milito: { 
+            title:'Diego Milito (Racing)', 
+            image:'milito.png', 
+            info:`<ul class="info-list"><li><strong>Club:</strong> Racing Club</li><li><strong>Posición:</strong> Delantero Centro</li><li><strong>Hito:</strong> Lideró a Racing al título de Liga en 2014, regresando desde Europa.</li><li><strong>Palmarés con Racing:</strong> 2 Ligas Argentinas (2001, 2014).</li><li><strong>Dato Clave:</strong> Ganador de la Champions League (2010) y el Balón de Plata Mundial de Clubes.</li></ul>`, 
+            history:`El "Príncipe" es el emblema de la Academia. Tras una carrera brillante en Europa, volvió para ser el líder que le dio un nuevo campeonato local al club de sus amores.`, 
+            footer:"Colección Oficial Miniverse · FUTB-A21"
+        },
+        aguero_inde: { 
+            title:'Kun Agüero (Independiente)', 
+            image:'aguero.png', 
+            info:`<ul class="info-list"><li><strong>Club:</strong> Independiente</li><li><strong>Posición:</strong> Delantero</li><li><strong>Hito:</strong> Debutó con 15 años, siendo el jugador más joven en la historia de la Primera División.</li><li><strong>Partidos:</strong> 56</li><li><strong>Goles:</strong> 23</li><li><strong>Dato Clave:</strong> Figura clave en el Mundial Sub-20 de 2005.</li></ul>`, 
+            history:`El origen de una leyenda. Antes de su dominio en Europa, el "Kun" deslumbró en Independiente con una velocidad y regate que prometían una carrera estelar.`, 
+            footer:"Colección Oficial Miniverse · FUTB-A22"
+        },
+        ortigoza: { 
+            title:'Néstor Ortigoza (San Lorenzo)', 
+            image:'ortigoza.png', 
+            info:`<ul class="info-list"><li><strong>Club:</strong> San Lorenzo</li><li><strong>Posición:</strong> Mediocampista Central</li><li><strong>Hito:</strong> Máximo referente del equipo que ganó la Copa Libertadores 2014.</li><li><strong>Palmarés Destacado:</strong> 1 Liga Argentina, 1 Copa Libertadores.</li><li><strong>Dato Clave:</strong> Especialista en penales y líder silencioso del mediocampo.</li></ul>`, 
+            history:`El corazón y la mente del equipo campeón de América. Con su temple, técnica y precisión en los penales, "Orti" es un ídolo indiscutido del Ciclón.`, 
+            footer:"Colección Oficial Miniverse · FUTB-A23"
+        },
+        maxi_rodriguez: { 
+            title:'Maxi Rodríguez (Newell\'s)', 
+            image:'maxi_rodriguez.png', 
+            info:`<ul class="info-list"><li><strong>Club:</strong> Newell's Old Boys</li><li><strong>Posición:</strong> Mediocampista/Extremo</li><li><strong>Hito:</strong> Regresó al club en su mejor momento para ser campeón en 2013 y se retiró en el club.</li><li><strong>Palmarés con Newell's:</strong> 1 Liga Argentina.</li><li><strong>Dato Clave:</strong> Marcó uno de los mejores goles de la historia de los Mundiales (2006 vs. México).</li></ul>`, 
+            history:`"La Fiera" es un símbolo de amor por la camiseta. Luego de una extensa y exitosa carrera internacional, se convirtió en el líder del último título de Newell's.`, 
+            footer:"Colección Oficial Miniverse · FUTB-A24"
+        },
+        di_maria_central: { 
+            title:'Ángel Di María (Rosario Central)', 
+            image:'di_maria.png', 
+            info:`<ul class="info-list"><li><strong>Club:</strong> Rosario Central</li><li><strong>Posición:</strong> Extremo</li><li><strong>Hito:</strong> Debutó con 17 años y es una de las grandes ventas históricas del club.</li><li><strong>Partidos:</strong> 39</li><li><strong>Goles:</strong> 6</li><li><strong>Dato Clave:</strong> Campeón de América y del Mundo con la Selección Argentina.</li></ul>`, 
+            history:`"Fideo" forjó su velocidad y gambeta en el Gigante de Arroyito. Aunque su paso fue corto, su huella en Central como canterano y estrella mundial es indeleble.`, 
+            footer:"Colección Oficial Miniverse · FUTB-A25"
+        }
+        // FIN JUGADORES ARGENTINOS AÑADIDOS
+    };
+
+    const modal = document.getElementById('detailsModal');
+    function showDetails(key){
+        const d = data[key];
+        document.getElementById('modal-title').innerHTML = d.title;
+        document.getElementById('modal-image').src = d.image;
+        document.getElementById('modal-info').innerHTML = d.info;
+        document.getElementById('modal-history').innerHTML = d.history;
+        document.querySelector('.modal-footer').innerHTML = d.footer;
+        modal.style.display = "block";
+    }
+    function closeDetails(){
+        modal.style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            closeDetails();
+        }
+    }
+</script>
+
+</body>
+</html>

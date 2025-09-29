@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deportes - Miniverse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-deportes">
+
+<header>
+  <a href="index.html"><img src="1000009837.png" alt="Logo de Miniverse" class="logo"></a>
+</header>
+
+<div class="container">
+  <h1>Categoría: Deportes</h1>
+  <p>Grandes atletas que marcaron historia en sus disciplinas.</p>
+  <div class="item-grid">
+    
+    <div class="item-card" onclick="showDetails('lebron')"><h5>LeBron James (Basket)</h5></div>
+    <div class="item-card" onclick="showDetails('kobe')"><h5>Kobe Bryant (Basket)</h5></div>
+    <div class="item-card" onclick="showDetails('jordan')"><h5>Michael Jordan (Basket)</h5></div>
+    <div class="item-card" onclick="showDetails('shaquille')"><h5>Shaquille O'Neal (Basket)</h5></div>
+    <div class="item-card" onclick="showDetails('curry')"><h5>Stephen Curry (Basket)</h5></div>
+    <div class="item-card" onclick="showDetails('duncan')"><h5>Tim Duncan (Basket)</h5></div>
+    <div class="item-card" onclick="showDetails('ginobili')"><h5>Manu Ginóbili (Basket)</h5></div>
+    
+    <div class="item-card" onclick="showDetails('verstappen')"><h5>Max Verstappen (F1)</h5></div>
+    <div class="item-card" onclick="showDetails('leclerc')"><h5>Charles Leclerc (F1)</h5></div>
+    <div class="item-card" onclick="showDetails('hamilton')"><h5>Lewis Hamilton (F1)</h5></div>
+    <div class="item-card" onclick="showDetails('alonso')"><h5>Fernando Alonso (F1)</h5></div>
+    
+    <div class="item-card" onclick="showDetails('ali')"><h5>Muhammad Ali (Box)</h5></div>
+    <div class="item-card" onclick="showDetails('tyson')"><h5>Mike Tyson (Box)</h5></div>
+    
+    <div class="item-card" onclick="showDetails('alcaraz')"><h5>Carlos Alcaraz (Tenis)</h5></div>
+    <div class="item-card" onclick="showDetails('djokovic')"><h5>Novak Djokovic (Tenis)</h5></div>
+    <div class="item-card" onclick="showDetails('nadal')"><h5>Rafael Nadal (Tenis)</h5></div>
+    <div class="item-card" onclick="showDetails('federer')"><h5>Roger Federer (Tenis)</h5></div>
+    
+    <div class="item-card" onclick="showDetails('generacionDorada')"><h5>Generación Dorada (Basket)</h5></div>
+  </div>
+</div>
+
+<div id="detailsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-button" onclick="closeDetails()">&times;</span>
+    <div class="modal-header">
+      <img id="modal-image" src="" alt="Imagen del deportista">
+      <div class="modal-header-info">
+        <h2 id="modal-title"></h2>
+        <div id="modal-info" class="info-block"></div>
+      </div>
+    </div>
+    <p id="modal-history"></p>
+    <div class="modal-footer"></div>
+  </div>
+</div>
+
+<script>
+const data = {
+  lebron: {
+    title: 'LeBron James',
+    image: 'lebron.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Baloncesto</li><li><strong>Apodo:</strong> King James, The Chosen One</li><li><strong>Equipos Notables:</strong> Cavaliers, Heat, Lakers</li><li><strong>Palmarés:</strong> 4x NBA Champion, 4x MVP, 2x Oro Olímpico</li><li><strong>Dato Clave:</strong> Máximo anotador en la historia de la NBA.</li></ul>`,
+    history: 'Considerado uno de los mejores y más completos jugadores de la historia, dominando la NBA por más de dos décadas con una combinación única de fuerza, habilidad y visión de juego.',
+    footer: "Colección Oficial Miniverse · DEP-001"
+  },
+  kobe: {
+    title: 'Kobe Bryant',
+    image: 'kobe.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Baloncesto</li><li><strong>Apodo:</strong> Black Mamba</li><li><strong>Equipos Notables:</strong> Los Angeles Lakers (toda su carrera)</li><li><strong>Palmarés:</strong> 5x NBA Champion, 1x MVP, 2x Oro Olímpico</li><li><strong>Dato Clave:</strong> Anotó 81 puntos en un solo partido, la segunda mayor marca de la historia.</li></ul>`,
+    history: 'Legendario escolta de Los Angeles Lakers, conocido por su ética de trabajo implacable, su instinto asesino en la cancha y su icónica “Mamba Mentality”.',
+    footer: "Colección Oficial Miniverse · DEP-002"
+  },
+  jordan: {
+    title: 'Michael Jordan',
+    image: 'jordan.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Baloncesto</li><li><strong>Apodo:</strong> Air Jordan, His Airness</li><li><strong>Equipos Notables:</strong> Chicago Bulls, Washington Wizards</li><li><strong>Palmarés:</strong> 6x NBA Champion, 5x MVP, 2x Oro Olímpico</li><li><strong>Dato Clave:</strong> Nunca perdió una Final de la NBA (6-0).</li></ul>`,
+    history: 'Considerado por muchos como el mejor jugador de baloncesto de todos los tiempos. Un ícono global que trascendió el deporte y se convirtió en un símbolo de competitividad y excelencia.',
+    footer: "Colección Oficial Miniverse · DEP-003"
+  },
+  shaquille: {
+    title: "Shaquille O'Neal",
+    image: 'shaquille.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Baloncesto</li><li><strong>Apodo:</strong> Shaq, Diesel</li><li><strong>Equipos Notables:</strong> Magic, Lakers, Heat</li><li><strong>Palmarés:</strong> 4x NBA Champion, 1x MVP</li><li><strong>Dato Clave:</strong> Famoso por su fuerza física, rompió varios tableros al principio de su carrera.</li></ul>`,
+    history: 'Uno de los pivotes más dominantes y carismáticos en la historia de la NBA. Una fuerza de la naturaleza imparable en la pintura durante su apogeo.',
+    footer: "Colección Oficial Miniverse · DEP-004"
+  },
+  curry: {
+    title: 'Stephen Curry',
+    image: 'curry.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Baloncesto</li><li><strong>Apodo:</strong> Steph, The Baby-Faced Assassin</li><li><strong>Equipos Notables:</strong> Golden State Warriors (toda su carrera)</li><li><strong>Palmarés:</strong> 4x NBA Champion, 2x MVP (1 unánime)</li><li><strong>Dato Clave:</strong> Jugador con más triples anotados en la historia de la NBA.</li></ul>`,
+    history: 'Revolucionó el juego con su increíble habilidad para el tiro de tres puntos, cambiando para siempre la forma en que se juega al baloncesto. Líder de la dinastía de los Warriors.',
+    footer: "Colección Oficial Miniverse · DEP-005"
+  },
+  duncan: {
+    title: 'Tim Duncan',
+    image: 'duncan.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Baloncesto</li><li><strong>Apodo:</strong> The Big Fundamental</li><li><strong>Equipos Notables:</strong> San Antonio Spurs (toda su carrera)</li><li><strong>Palmarés:</strong> 5x NBA Champion, 2x MVP</li><li><strong>Dato Clave:</strong> Es el único jugador en ganar títulos en tres décadas diferentes (1999, 2003, 2005, 2007, 2014).</li></ul>`,
+    history: 'Considerado el mejor ala-pívot de la historia. Su dominio silencioso y su enfoque en los fundamentos del juego lo convirtieron en la piedra angular de la dinastía de los Spurs.',
+    footer: "Colección Oficial Miniverse · DEP-006"
+  },
+  ginobili: {
+    title: 'Manu Ginóbili',
+    image: 'ginobili.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Baloncesto</li><li><strong>Apodo:</strong> Manu, Gino</li><li><strong>Equipos Notables:</strong> San Antonio Spurs</li><li><strong>Palmarés:</strong> 4x NBA Champion, 1x Oro Olímpico, 1x Euroliga</li><li><strong>Dato Clave:</strong> Creador del "Eurostep" en la NBA y único jugador en ganar NBA, Euroliga y Oro Olímpico.</li></ul>`,
+    history: 'Un competidor feroz y creativo que cambió el rol del sexto hombre. Lideró a Argentina a su mayor hazaña deportiva, la medalla de oro en Atenas 2004 contra el Dream Team de EE.UU.',
+    footer: "Colección Oficial Miniverse · DEP-007"
+  },
+  verstappen: {
+    title: 'Max Verstappen',
+    image: 'verstappen.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Automovilismo (Fórmula 1)</li><li><strong>Apodo:</strong> Mad Max</li><li><strong>Escudería Notable:</strong> Red Bull Racing</li><li><strong>Palmarés:</strong> Múltiple Campeón del Mundo de F1</li><li><strong>Dato Clave:</strong> Piloto más joven en iniciar una carrera (17 años) y en ganar una (18 años).</li></ul>`,
+    history: 'Un talento generacional conocido por su estilo de conducción agresivo y su increíble habilidad natural. Ha dominado la Fórmula 1 en los últimos años con Red Bull.',
+    footer: "Colección Oficial Miniverse · DEP-008"
+  },
+  leclerc: {
+    title: 'Charles Leclerc',
+    image: 'leclerc.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Automovilismo (Fórmula 1)</li><li><strong>Apodo:</strong> Il Predestinato</li><li><strong>Escudería Notable:</strong> Scuderia Ferrari</li><li><strong>Hito:</strong> Múltiples Pole Positions y Victorias</li><li><strong>Dato Clave:</strong> Ganador del Gran Premio de Mónaco, su carrera de casa, un logro histórico para Ferrari.</li></ul>`,
+    history: 'El piloto monegasco es la gran esperanza de Ferrari. Conocido por su velocidad vertiginosa a una vuelta, es considerado uno de los talentos más puros de la parrilla.',
+    footer: "Colección Oficial Miniverse · DEP-009"
+  },
+  hamilton: {
+    title: 'Lewis Hamilton',
+    image: 'hamilton.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Automovilismo (Fórmula 1)</li><li><strong>Apodo:</strong> Hammer</li><li><strong>Escuderías Notables:</strong> McLaren, Mercedes</li><li><strong>Palmarés:</strong> 7x Campeón del Mundo de F1</li><li><strong>Dato Clave:</strong> Posee los récords de más victorias, más pole positions y más podios en la historia de la F1.</li></ul>`,
+    history: 'Estadísticamente, el piloto más exitoso de todos los tiempos. Su impacto va más allá de las pistas, siendo un activista por la diversidad y la igualdad social.',
+    footer: "Colección Oficial Miniverse · DEP-010"
+  },
+  alonso: {
+    title: 'Fernando Alonso',
+    image: 'alonso.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Automovilismo (Fórmula 1)</li><li><strong>Apodo:</strong> El Nano, Magic</li><li><strong>Escuderías Notables:</strong> Renault, McLaren, Ferrari</li><li><strong>Palmarés:</strong> 2x Campeón del Mundo de F1</li><li><strong>Dato Clave:</strong> Cortó la racha de 5 títulos consecutivos de Michael Schumacher.</li></ul>`,
+    history: 'Un piloto legendario, venerado por su tenacidad, su inteligencia en carrera y su habilidad para sacar el máximo rendimiento de cualquier coche. Su pasión por competir es inigualable.',
+    footer: "Colección Oficial Miniverse · DEP-011"
+  },
+  ali: {
+    title: 'Muhammad Ali',
+    image: 'ali.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Boxeo</li><li><strong>Apodo:</strong> The Greatest</li><li><strong>Categoría:</strong> Peso Pesado</li><li><strong>Récord:</strong> 56 Victorias (37 KOs), 5 Derrotas</li><li><strong>Dato Clave:</strong> "Flota como una mariposa, pica como una abeja".</li></ul>`,
+    history: 'Más que un boxeador, fue un ícono cultural y un activista. Su carisma, su estilo de pelea revolucionario y su valiente postura contra la guerra de Vietnam lo convirtieron en una de las figuras más importantes del siglo XX.',
+    footer: "Colección Oficial Miniverse · DEP-012"
+  },
+  tyson: {
+    title: 'Mike Tyson',
+    image: 'tyson.png',
+    info: `<ul class="info-list"><li><strong>Deporte:</strong> Boxeo</li><li><strong>Apodo:</strong> Iron Mike, The Baddest Man on the Planet</li><li><strong>Categoría:</strong> Peso Pesado</li><li><strong>Récord:</strong> 50 Victorias (44 KOs), 6 Derrotas</li><li><strong>Dato Clave:</strong> Campeón mundial de peso pesado más joven de la historia (20 años).</li></ul>`,
+    history: 'La personificación de la ferocidad. En su apogeo, Mike Tyson fue el boxeador más temido del planeta, conocido por su poder de nocaut devastador y por terminar sus peleas en los primeros asaltos.',
+    footer: "Colección Oficial Miniverse · DEP-013"
+  },
+  generacionDorada: {
+    title: 'Generación Dorada',
+    image: 'dorada.png',
+    info: `<ul class="info-list">
+             <li><strong>Deporte:</strong> Baloncesto (Selección Argentina)</li>
+             <li><strong>Integrantes Notables:</strong> Manu Ginóbili, Luis Scola, Andrés Nocioni, Fabricio Oberto, Pepe Sánchez</li>
+             <li><strong>Palmarés Principal:</strong> Medalla de Oro Olímpica (Atenas 2004), Subcampeón Mundial (2002)</li>
+             <li><strong>Hito:</strong> Única selección no-estadounidense en ganar el Oro Olímpico desde 1988.</li>
+           </ul>`,
+    history: 'El equipo que redefinió la historia del baloncesto argentino y mundial. Lograron la épica hazaña de vencer al *Dream Team* de EE.UU. en las semifinales de Atenas 2004, culminando con la primera medalla de Oro Olímpica del país en un deporte de equipo. Un grupo de jugadores extraordinarios que priorizó el colectivo y la garra.',
+    footer: "Colección Especial Miniverse · DEP-DORADA"
+  },
+  
+  // Fichas de Tenis AÑADIDAS
+  alcaraz: {
+    title: 'Carlos Alcaraz',
+    image: 'alcaraz.png',
+    info: `<ul class="info-list">
+             <li><strong>Deporte:</strong> Tenis</li>
+             <li><strong>Nacionalidad:</strong> Española</li>
+             <li><strong>Hito:</strong> Jugador más joven en ser N°1 del mundo (19 años).</li>
+             <li><strong>Grand Slams:</strong> Múltiples títulos (incluyendo US Open y Wimbledon).</li>
+           </ul>`,
+    history: 'La estrella que domina la nueva era del tenis. Conocido por su explosividad, drop-shots y un carisma que lo ha convertido en un fenómeno global a una edad temprana.',
+    footer: "Colección Oficial Miniverse · DEP-0T01"
+  },
+  djokovic: {
+    title: 'Novak Djokovic',
+    image: 'djokovic.png',
+    info: `<ul class="info-list">
+             <li><strong>Deporte:</strong> Tenis</li>
+             <li><strong>Nacionalidad:</strong> Serbia</li>
+             <li><strong>Apodo:</strong> Nole</li>
+             <li><strong>Hito:</strong> Récord de títulos de Grand Slam individuales masculinos (más de 24).</li>
+           </ul>`,
+    history: 'El serbio es considerado uno de los atletas más completos de la historia. Su consistencia, fortaleza mental y dominio en todas las superficies lo han llevado a romper casi todos los récords importantes del tenis.',
+    footer: "Colección Oficial Miniverse · DEP-0T02"
+  },
+  nadal: {
+    title: 'Rafael Nadal',
+    image: 'nadal.png',
+    info: `<ul class="info-list">
+             <li><strong>Deporte:</strong> Tenis</li>
+             <li><strong>Nacionalidad:</strong> Española</li>
+             <li><strong>Apodo:</strong> Rafa, El Rey de la Tierra Batida</li>
+             <li><strong>Hito:</strong> Récord de títulos de Roland Garros (más de 14).</li>
+           </ul>`,
+    history: 'El Rey de la Tierra Batida. Su intensidad, potencia zurda y espíritu inquebrantable lo han hecho una leyenda. Su dominio en arcilla y su eterna rivalidad con Federer y Djokovic definieron una era.',
+    footer: "Colección Oficial Miniverse · DEP-0T03"
+  },
+  federer: {
+    title: 'Roger Federer',
+    image: 'federer.png',
+    info: `<ul class="info-list">
+             <li><strong>Deporte:</strong> Tenis</li>
+             <li><strong>Nacionalidad:</strong> Suiza</li>
+             <li><strong>Apodo:</strong> Maestro</li>
+             <li><strong>Hito:</strong> Ganador de 20 títulos de Grand Slam y reconocido por su elegancia y técnica.</li>
+           </ul>`,
+    history: 'La elegancia personificada en la cancha. Considerado por muchos como el tenista más estético de la historia. Su longevidad y su juego ofensivo perfecto lo establecieron como un icono global del deporte.',
+    footer: "Colección Oficial Miniverse · DEP-0T04"
+  }
+  // FIN de fichas añadidas
+};
+
+const modal = document.getElementById('detailsModal');
+function showDetails(key) {
+  const item = data[key];
+  document.getElementById('modal-title').innerHTML = item.title;
+  document.getElementById('modal-image').src = item.image;
+  document.getElementById('modal-info').innerHTML = item.info;
+  document.getElementById('modal-history').innerHTML = item.history;
+  document.querySelector('.modal-footer').innerHTML = item.footer;
+  modal.style.display = 'block';
+}
+function closeDetails() { modal.style.display = 'none'; }
+window.onclick = function(event) {
+    if (event.target == modal) {
+        closeDetails();
+    }
+}
+</script>
+</body>
+</html>

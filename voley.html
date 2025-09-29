@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vóley - Miniverse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-voley">
+
+<header>
+  <a href="index.html"><img src="1000009837.png" alt="Logo de Miniverse" class="logo"></a>
+</header>
+
+<div class="container">
+  <div class="section-panel">
+    <h1>Categoría: Vóley</h1>
+    <p>Grandes figuras que dejaron huella en el voleibol mundial y leyendas locales. Haz clic en una ficha para ver los detalles.</p>
+    <div class="item-grid">
+      <div class="item-card" onclick="showDetails('deCecco')"><h5>Luciano De Cecco</h5></div>
+      <div class="item-card" onclick="showDetails('loser')"><h5>Agustín Loser</h5></div>
+      <div class="item-card" onclick="showDetails('lima')"><h5>Bruno Lima</h5></div>
+      <div class="item-card" onclick="showDetails('conte')"><h5>Facundo Conte</h5></div>
+      <div class="item-card" onclick="showDetails('gomez')"><h5>German Gómez</h5></div>
+      
+      <div class="item-card" onclick="showDetails('leon')"><h5>Wilfredo León</h5></div>
+      <div class="item-card" onclick="showDetails('giba')"><h5>Alejandro Giba</h5></div>
+      <div class="item-card" onclick="showDetails('darlan')"><h5>Souza Darlan</h5></div>
+      <div class="item-card" onclick="showDetails('nikolov')"><h5>Simeon Nikolov</h5></div>
+      <div class="item-card" onclick="showDetails('yamamoto')"><h5>Tomohiro Yamamoto</h5></div>
+      <div class="item-card" onclick="showDetails('nishida')"><h5>Yuji Nishida</h5></div>
+      <div class="item-card" onclick="showDetails('krick')"><h5>Tobias Krick</h5></div>
+      <div class="item-card" onclick="showDetails('brizard')"><h5>Antoine Brizard</h5></div>
+      <div class="item-card" onclick="showDetails('michieletto')"><h5>Alessandro Michieletto</h5></div>
+      <div class="item-card" onclick="showDetails('robertlandy')"><h5>Simon Robertlandy</h5></div>
+      <div class="item-card" onclick="showDetails('grebenikov')"><h5>Jenia Grebenikov</h5></div>
+
+      <div class="item-card" onclick="showDetails('iadec360')"><h5>Equipo 360 IADEC</h5></div>
+    </div>
+  </div>
+</div>
+
+<div id="detailsModal" class="modal">
+  <div class="modal-content">
+    <span class="close-button" onclick="closeDetails()">&times;</span>
+    <div class="modal-header">
+      <img id="modal-image" src="" alt="Imagen del jugador">
+      <div class="modal-header-info">
+        <h2 id="modal-title"></h2>
+        <div id="modal-info" class="info-block"></div>
+      </div>
+    </div>
+    <p id="modal-history"></p>
+    <div class="modal-footer"></div>
+  </div>
+</div>
+
+<script>
+const data = {
+  // --- JUGADORES ARGENTINOS (DESC. EXPANDIDAS) ---
+  deCecco: { 
+    title:'Luciano De Cecco', 
+    image:'dececco.png', 
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Armador</li><li><strong>Nacionalidad:</strong> Argentina 🇦🇷</li><li><strong>Hito:</strong> Medalla de Bronce en JJ.OO. Tokio 2020</li><li><strong>Club Actual:</strong> Modena Volley (Italia)</li><li><strong>Apodo:</strong> El Cerebro</li></ul>`, 
+    history:'El **"Cerebro"** de la Selección Argentina y uno de los mejores armadores del planeta. Su **liderazgo** y visión de juego son inigualables, siendo capaz de leer la defensa rival y distribuir el balón con una precisión de cirujano. Su medalla de bronce olímpica en Tokio 2020 consolidó su leyenda como estratega.', 
+    footer:'Colección Oficial Miniverse · VOLEY-001'
+  },
+  loser: { 
+    title:'Agustín Loser', 
+    image:'loser.png', 
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Central</li><li><strong>Nacionalidad:</strong> Argentina 🇦🇷</li><li><strong>Hito:</strong> Jugador con más bloqueos en la VNL 2022</li><li><strong>Club Actual:</strong> Vero Volley Monza (Italia)</li><li><strong>Apodo:</strong> El Muro</li></ul>`, 
+    history:'Un verdadero **muro** en la red. Loser se ha establecido como uno de los centrales más temidos del voleibol mundial. Su *timing* perfecto y capacidad de salto le permiten realizar bloqueos imparables, siendo la primera línea de defensa y un pilar de la potencia física argentina.', 
+    footer:'Colección Oficial Miniverse · VOLEY-002'
+  },
+  lima: { 
+    title:'Bruno Lima', 
+    image:'lima.png', 
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Opuesto</li><li><strong>Nacionalidad:</strong> Argentina 🇦🇷</li><li><strong>Hito:</strong> Máximo anotador de Argentina en JJ.OO. Tokio 2020</li><li><strong>Club Actual:</strong> Liga de Qatar</li><li><strong>Especialidad:</strong> Saque potente y ataque de zurda.</li></ul>`, 
+    history:'El **opuesto letal** con el brazo de oro. Bruno es el máximo anotador y la principal arma ofensiva de Argentina. Su ataque de zurda es potente y preciso, y su servicio desequilibra al rival. Es el responsable de llevar el peso ofensivo en los momentos de mayor presión.', 
+    footer:'Colección Oficial Miniverse · VOLEY-005'
+  },
+  conte: { 
+    title:'Facundo Conte', 
+    image:'conte.png', 
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Punta Receptor</li><li><strong>Nacionalidad:</strong> Argentina 🇦🇷</li><li><strong>Hito:</strong> Medalla de Bronce en JJ.OO. Tokio 2020</li><li><strong>Club Actual:</strong> Polonia (Liga PlusLiga)</li><li><strong>Apodo:</strong> El Heredero.</li></ul>`, 
+    history:'El "Heredero" que forjó su propio legado. Facundo es un atacante completo, conocido por su **carisma indomable** y su fuego competitivo. Es un referente emocional y técnico en los momentos más cruciales del equipo, clave en el épico bronce olímpico.', 
+    footer:'Colección Oficial Miniverse · VOLEY-004'
+  },
+  gomez: { 
+    title:'German Gómez', 
+    image:'gomez.png', 
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Opuesto</li><li><strong>Nacionalidad:</strong> Argentina 🇦🇷</li><li><strong>Hito:</strong> Máximo Anotador de la LVA 2022</li><li><strong>Club Actual:</strong> Ciudad Vóley (Argentina)</li><li><strong>Dato Clave:</strong> Gran promesa de la Selección.</li></ul>`, 
+    history:'La **potencia** hecha atacante. German es la gran promesa del vóley argentino. Su ataque explosivo y su altura lo convierten en un punto de referencia ofensivo. Su desarrollo constante lo proyecta como el futuro opuesto estelar del equipo nacional.', 
+    footer:'Colección Oficial Miniverse · VOLEY-003'
+  },
+
+  // --- JUGADORES INTERNACIONALES (DESC. EXPANDIDAS Y NUEVOS) ---
+  leon: { 
+    title:'Wilfredo León', 
+    image:'leon.png', 
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Punta Receptor</li><li><strong>Nacionalidad:</strong> Polonia 🇵🇱 (Originalmente Cuba)</li><li><strong>Hito:</strong> **Récord mundial de velocidad de saque (+138 km/h).**</li><li><strong>Club Actual:</strong> Perugia (Italia)</li><li><strong>Apodo:</strong> El Rey.</li></ul>`, 
+    history:'Simplemente, **"El Rey"**. Considerado el mejor jugador de la historia. Su **potencia de ataque** y salto son incomparables. Su saque es un misil indescifrable, elevando el estándar del deporte a un nivel atlético nunca antes visto.', 
+    footer:'Colección Oficial Miniverse · VOLEY-013'
+  },
+  brizard: { 
+    title:'Antoine Brizard', 
+    image:'brizard.png', 
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Armador</li><li><strong>Nacionalidad:</strong> Francia 🇫🇷</li><li><strong>Hito:</strong> Medalla de Oro en JJ.OO. Tokio 2020</li><li><strong>Club Actual:</strong> Piacenza (Italia)</li><li><strong>Especialidad:</strong> Distribución a alta velocidad.</li></ul>`, 
+    history:'El **maestro estratega** de Francia. Brizard es un armador de élite, conocido por su versatilidad y su habilidad para jugar con velocidad y engaño, un pilar fundamental en la generación dorada francesa que conquistó el oro olímpico.', 
+    footer:'Colección Oficial Miniverse · VOLEY-012'
+  },
+  michieletto: { 
+    title:'Alessandro Michieletto', 
+    image:'michieletto.png', 
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Punta Receptor</li><li><strong>Nacionalidad:</strong> Italia 🇮🇹</li><li><strong>Hito:</strong> Campeón Mundial 2022, Campeón de Europa 2021</li><li><strong>Club Actual:</strong> Trentino Volley (Italia)</li><li><strong>Dato Clave:</strong> Lideró a Italia a los títulos con solo 21 años.</li></ul>`, 
+    history:'El **prodigio italiano** que personifica el futuro del vóley. Lideró a Italia a la gloria en el Mundial 2022. Domina el ataque, el bloqueo y la recepción con una elegancia y eficacia asombrosas.', 
+    footer:'Colección Oficial Miniverse · VOLEY-014'
+  },
+  
+  // --- NUEVOS JUGADORES SOLICITADOS (CON DESC. EXPANDIDAS) ---
+  giba: { 
+    title:'Alejandro Giba', 
+    image:'giba.png', // Placeholder
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Punta Receptor</li><li><strong>Nacionalidad:</strong> Brasil 🇧🇷</li><li><strong>Hito:</strong> Oro Olímpico 2004, 3 Campeonatos Mundiales.</li><li><strong>Apodo:</strong> Giba.</li><li><strong>Especialidad:</strong> Garra y Liderazgo.</li></ul>`, 
+    history:'**La leyenda** que simboliza la "Era Dorada" del vóley brasileño. Giba es un líder carismático, famoso por su garra, su salto explosivo y su rol clave en la conquista de la medalla de oro olímpica de 2004 y los múltiples títulos mundiales de Brasil.', 
+    footer:'Colección Oficial Miniverse · VOLEY-015'
+  },
+  darlan: { 
+    title:'Souza Darlan', 
+    image:'darlan.png', // Placeholder
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Opuesto</li><li><strong>Nacionalidad:</strong> Brasil 🇧🇷</li><li><strong>Hito:</strong> Jugador Revelación de la VNL.</li><li><strong>Club Actual:</strong> Sesi Vôlei Bauru (Brasil)</li><li><strong>Especialidad:</strong> Potencia de ataque extrema.</li></ul>`, 
+    history:'El **cañón** de la nueva generación brasileña. Darlan es conocido por su potencia ofensiva y su capacidad para definir puntos desde cualquier posición. Su ascenso fue meteórico, convirtiéndose rápidamente en una de las figuras clave de la selección *verdeamarela* y una estrella en su liga local.', 
+    footer:'Colección Oficial Miniverse · VOLEY-016'
+  },
+  nikolov: { 
+    title:'Simeon Nikolov', 
+    image:'jugador_generico_voley.png', // Placeholder genérico
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Armador</li><li><strong>Nacionalidad:</strong> Bulgaria 🇧🇬</li><li><strong>Hito:</strong> Liderazgo en el ataque joven de Bulgaria.</li><li><strong>Club Actual:</strong> Hebar Pazardzhik (Bulgaria)</li><li><strong>Especialidad:</strong> Pase de alta precisión.</li></ul>`, 
+    history:'El joven **maestro estratega** de Bulgaria. Nikolov ha demostrado una gran madurez a su corta edad, manejando el ritmo de juego con calma y pases precisos. Su habilidad para crear oportunidades de ataque es fundamental para el futuro del voleibol búlgaro.', 
+    footer:'Colección Oficial Miniverse · VOLEY-017'
+  },
+  yamamoto: { 
+    title:'Tomohiro Yamamoto', 
+    image:'yamamoto.png', // Placeholder
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Líbero</li><li><strong>Nacionalidad:</strong> Japón 🇯🇵</li><li><strong>Hito:</strong> Mejor Líbero de la Copa Asiática.</li><li><strong>Club Actual:</strong> Osaka Bluteon (Japón)</li><li><strong>Especialidad:</strong> Reflejos sobrehumanos.</li></ul>`, 
+    history:'El **baluarte defensivo** de Japón. Yamamoto es reconocido por sus reflejos sobrehumanos y su velocidad para levantar balones imposibles, siendo el seguro de vida de la defensa japonesa. Es la personificación de la disciplina y el espíritu de lucha del equipo nipón.', 
+    footer:'Colección Oficial Miniverse · VOLEY-018'
+  },
+  nishida: { 
+    title:'Yuji Nishida', 
+    image:'nishida.png', // Placeholder
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Opuesto</li><li><strong>Nacionalidad:</strong> Japón 🇯🇵</li><li><strong>Hito:</strong> Líder en ataques de la selección japonesa.</li><li><strong>Club Actual:</strong> Voreas Hokkaido (Japón)</li><li><strong>Especialidad:</strong> Salto explosivo y ataque por el fondo.</li></ul>`, 
+    history:'Un **fenómeno** de la potencia y el salto. Nishida es la estrella mediática de Japón, conocido por sus devastadores ataques a pesar de su estatura para un opuesto. Su carisma y su juego explosivo lo han convertido en un ídolo global, desafiando las convenciones físicas del deporte.', 
+    footer:'Colección Oficial Miniverse · VOLEY-019'
+  },
+  krick: { 
+    title:'Tobias Krick', 
+    image:'jugador_generico_voley.png', // Placeholder genérico
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Central</li><li><strong>Nacionalidad:</strong> Alemania 🇩🇪</li><li><strong>Hito:</strong> Uno de los centrales más altos y jóvenes de Europa.</li><li><strong>Club Actual:</strong> VfB Friedrichshafen (Alemania)</li><li><strong>Especialidad:</strong> Bloqueo dominante.</li></ul>`, 
+    history:'El **muro alemán** en ascenso. Krick destaca por su impresionante altura y su *timing* perfecto, lo que lo convierte en uno de los bloqueadores más efectivos de su generación. Es una pieza clave en el resurgimiento del voleibol alemán a nivel internacional.', 
+    footer:'Colección Oficial Miniverse · VOLEY-020'
+  },
+  robertlandy: { 
+    title:'Simon Robertlandy', 
+    image:'simon.png', // Placeholder
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Central</li><li><strong>Nacionalidad:</strong> Cuba 🇨🇺 / Italia 🇮🇹</li><li><strong>Hito:</strong> 4 veces campeón de la Liga de Campeones CEV.</li><li><strong>Club Actual:</strong> Piacenza (Italia)</li><li><strong>Especialidad:</strong> Ataque de primer tiempo y Bloqueo.</li></ul>`, 
+    history:'La **fuerza cubana** con carrera italiana. Robertlandy es uno de los centrales más dominantes y atléticos del mundo. Su poder en el ataque de primer tiempo y su solidez en el bloqueo lo han hecho ganar múltiples títulos en las ligas más competitivas de Europa.', 
+    footer:'Colección Oficial Miniverse · VOLEY-021'
+  },
+  grebenikov: { 
+    title:'Jenia Grebenikov', 
+    image:'grebenikov.png', // Placeholder
+    info:`<ul class="info-list"><li><strong>Posición:</strong> Líbero</li><li><strong>Nacionalidad:</strong> Francia 🇫🇷</li><li><strong>Hito:</strong> Medalla de Oro en JJ.OO. Tokio 2020.</li><li><strong>Club Actual:</strong> Zenit Kazan (Rusia)</li><li><strong>Apodo:</strong> El Maestro Defensivo.</li></ul>`, 
+    history:'El **mejor líbero del mundo** durante la última década. Grebenikov es la base de la estabilidad de Francia. Sus salvadas imposibles, su cobertura impecable y su capacidad para dirigir la defensa lo convierten en un jugador irremplazable, pieza clave del oro olímpico.', 
+    footer:'Colección Oficial Miniverse · VOLEY-022'
+  },
+
+  // --- EQUIPO LOCAL (DESC. ACTUALIZADA) ---
+  iadec360: { 
+    title:'Equipo 360 IADEC', 
+    image:'iadec360.png', 
+    info:`<ul class="info-list">
+             <li><strong>Jugadores:</strong> A. Solalinde, J. Aguirre, M. Busellato, B. Guerra, J.M. Troncoso, A. Escobar, F. Escalada, M. Morinigo</li>
+             <li><strong>Entrenadora:</strong> Oriana Perez</li>
+             <li><strong>Logro Principal:</strong> Subcampeones Interregionales AAN 2025</li>
+           </ul>`, 
+    history:'La **generación dorada** que trascendió la competencia. Este equipo se convirtió en un símbolo de la dedicación y el espíritu escolar, llevando al 360 a una final interregional AAN después de años, un hito que llenó de orgullo a toda la institución. **Su garra, compañerismo** y la huella imborrable que dejaron en el torneo son su verdadero legado.', 
+    footer:'Colección Especial Miniverse · VOLEY-IADEC'
+  }
+};
+
+const modal = document.getElementById('detailsModal');
+const modalTitle = document.getElementById('modal-title');
+const modalImage = document.getElementById('modal-image');
+const modalInfo = document.getElementById('modal-info');
+const modalHistory = document.getElementById('modal-history');
+const modalFooter = document.querySelector('.modal-footer');
+
+function showDetails(key) {
+  const item = data[key];
+  if (item) {
+    modalTitle.textContent = item.title;
+    modalTitle.className = 'color-voley';
+    modalImage.src = item.image;
+    modalImage.alt = item.title;
+    modalInfo.innerHTML = item.info;
+    modalHistory.textContent = item.history;
+    modalFooter.textContent = item.footer;
+    modal.style.display = 'block';
+  }
+}
+
+function closeDetails() { 
+  modal.style.display = 'none'; 
+}
+
+window.onclick = function(event) {
+  if (event.target == modal) {
+    closeDetails();
+  }
+}
+</script>
+</body>
+</html>
